@@ -5,21 +5,22 @@ const SKILLS_HUB_SPEC = {
   layout: 'hub',
   ground: 'rings glow',
   curve: 'curve',
-  alt: 'Decision Systems hub connecting Python, PyTorch, PostgreSQL, AWS, Docker, React and GitHub.',
+  alt: 'My Professions hub connecting OR & Gurobi, Python, PyTorch & DL, C# / C++, PostgreSQL, AWS, React, and Finance & Audit.',
   motion: { cycle: 3.4 },
   center: {
-    label: 'Decision Systems',
-    icon: 'ui:cpu',
+    label: 'My Professions',
+    icon: 'ui:sparkles',
     tone: 'accent',
   },
   spokes: [
     { label: 'Python', icon: 'python' },
-    { label: 'PyTorch', icon: 'pytorch' },
+    { label: 'PyTorch & DL', icon: 'pytorch' },
+    { label: 'OR & Gurobi', icon: 'ui:layers' },
+    { label: 'C# / C++', icon: 'ui:cpu' },
     { label: 'PostgreSQL', icon: 'postgres' },
     { label: 'AWS', icon: 'aws' },
-    { label: 'Docker', icon: 'docker' },
     { label: 'React', icon: 'react' },
-    { label: 'GitHub', icon: 'github' },
+    { label: 'Finance & Audit', icon: 'ui:globe' },
   ],
 };
 
