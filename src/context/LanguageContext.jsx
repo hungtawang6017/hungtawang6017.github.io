@@ -43,4 +43,5 @@ export const LanguageProvider = ({ children }) => {
 };
 
 // 便利 Hook：子元件可直接呼叫 useLanguage() 取得語言狀態
+// eslint-disable-next-line react-refresh/only-export-components -- Co-locates consumer hook with LanguageProvider
 export const useLanguage = () => useContext(LanguageContext);

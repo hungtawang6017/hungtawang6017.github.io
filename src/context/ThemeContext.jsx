@@ -44,11 +44,10 @@ export const ThemeProvider = ({ children }) => {
 
   return (
     // 將 theme 與 toggleTheme 透過 Context 傳遞給所有子元件
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>
   );
 };
 
 // 便利 Hook：子元件可直接呼叫 useTheme() 取得主題狀態
+// eslint-disable-next-line react-refresh/only-export-components -- Co-locates consumer hook with ThemeProvider
 export const useTheme = () => useContext(ThemeContext);

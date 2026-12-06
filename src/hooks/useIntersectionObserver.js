@@ -21,6 +21,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 export default function useIntersectionObserver(options = {}) {
+  const { triggerOnce = false, threshold = 0.1, root = null, rootMargin = '0px' } = options;
+
   // 建立綁定至目標 DOM 元素的 ref
   const elementRef = useRef(null);
 
@@ -29,22 +31,26 @@ export default function useIntersectionObserver(options = {}) {
 
   useEffect(() => {
     // 建立 IntersectionObserver，callback 接收第一個（也是唯一的）entry
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        // 元素進入可視區域
-        setIsVisible(true);
-        if (options.triggerOnce) {
-          // triggerOnce 模式：可見後停止觀察，避免重複觸發
-          observer.unobserve(entry.target);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          // 元素進入可視區域
+          setIsVisible(true);
+          if (triggerOnce) {
+            // triggerOnce 模式：可見後停止觀察，避免重複觸發
+            observer.unobserve(entry.target);
+          }
+        } else if (!triggerOnce) {
+          // 非 triggerOnce 模式：元素離開可視區域時重設狀態
+          setIsVisible(false);
         }
-      } else if (!options.triggerOnce) {
-        // 非 triggerOnce 模式：元素離開可視區域時重設狀態
-        setIsVisible(false);
-      }
-    }, {
-      threshold: 0.1,    // 預設：元素顯示 10% 即觸發
-      ...options         // 允許外部覆蓋 threshold、root、rootMargin 等選項
-    });
+      },
+      {
+        threshold,
+        root,
+        rootMargin,
+      },
+    );
 
     const currentElement = elementRef.current;
     if (currentElement) {
@@ -57,8 +63,8 @@ export default function useIntersectionObserver(options = {}) {
         observer.unobserve(currentElement);
       }
     };
-  // 當關鍵選項改變時重新建立 observer
-  }, [options.triggerOnce, options.threshold, options.root, options.rootMargin]);
+    // 當關鍵選項改變時重新建立 observer
+  }, [triggerOnce, threshold, root, rootMargin]);
 
   return [elementRef, isVisible];
 }
