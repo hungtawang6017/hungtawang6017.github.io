@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
 const SKILLS_HUB_SPEC = {
@@ -355,64 +355,123 @@ const ParcelLockerVisual = () => (
   </svg>
 );
 
-// 4: Stock portfolio watchlist & LINE Bot notification
-const StockBotVisual = ({ uid }) => (
+// 4: Stock screening & portfolio selection
+const PortfolioPickVisual = () => (
   <svg viewBox="0 0 360 190" aria-hidden="true">
-    <defs>
-      <linearGradient id={`st-grad-${uid}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0.25" />
-        <stop offset="100%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0" />
-      </linearGradient>
-    </defs>
-    {/* Chat / phone notification card */}
+    {/* Screener card */}
     <rect
-      x="56"
-      y="32"
-      width="248"
-      height="126"
+      x="54"
+      y="30"
+      width="252"
+      height="130"
       rx="18"
       fill="var(--card)"
       stroke="currentColor"
       strokeOpacity="0.12"
     />
-    {/* Header badge */}
-    <rect x="74" y="48" width="74" height="22" rx="11" fill="var(--panel-accent, var(--accent))" />
-    <text
-      x="111"
-      y="63"
-      textAnchor="middle"
-      fill="var(--panel-accent-ink, var(--accent-ink))"
-      fontSize="10.5"
-      fontWeight="600"
-    >
-      LINE Alert
+    {/* Header */}
+    <text x="72" y="54" fill="currentColor" fontSize="11.5" fontWeight="700">
+      Portfolio Screener
     </text>
-    <text
-      x="286"
-      y="63"
-      textAnchor="end"
+    <rect
+      x="230"
+      y="40"
+      width="60"
+      height="20"
+      rx="10"
       fill="var(--panel-accent, var(--accent))"
-      fontSize="12"
+      fillOpacity="0.14"
+    />
+    <text
+      x="260"
+      y="54"
+      textAnchor="middle"
+      fill="var(--panel-accent, var(--accent))"
+      fontSize="10"
       fontWeight="700"
     >
-      +59% Acc
+      59% Acc
     </text>
-    {/* Stock trend sparkline */}
-    <path
-      d="M78 130 L114 114 L148 120 L186 94 L224 102 L278 76 L278 138 L78 138 Z"
-      fill={`url(#st-grad-${uid})`}
+    {/* Row 1: Top picked stock */}
+    <rect
+      x="72"
+      y="68"
+      width="216"
+      height="24"
+      rx="8"
+      fill="var(--panel-accent, var(--accent))"
+      fillOpacity="0.1"
     />
-    <path
-      d="M78 130 L114 114 L148 120 L186 94 L224 102 L278 76"
-      fill="none"
-      stroke="var(--panel-accent, var(--accent))"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <circle cx="86" cy="80" r="4" fill="var(--panel-accent, var(--accent))" />
+    <text x="98" y="84" fill="currentColor" fontSize="10.5" fontWeight="600">
+      2330 · Selected
+    </text>
+    <rect x="208" y="77" width="56" height="6" rx="3" fill="var(--panel-accent, var(--accent))" />
+    {/* Row 1: Top picked stock */}
+    <rect
+      x="72"
+      y="68"
+      width="216"
+      height="24"
+      rx="8"
+      fill="var(--panel-accent, var(--accent))"
+      fillOpacity="0.1"
     />
-    <circle cx="278" cy="76" r="4.5" fill="var(--panel-accent, var(--accent))" />
-    <text x="78" y="92" fill="currentColor" fontSize="11" fontWeight="600">
-      Top Pick Portfolio
+    <circle cx="86" cy="80" r="4" fill="var(--panel-accent, var(--accent))" />
+    <text x="98" y="84" fill="currentColor" fontSize="10.5" fontWeight="600">
+      2330 · Selected
+    </text>
+    <rect
+      x="208"
+      y="77"
+      width="56"
+      height="6"
+      rx="3"
+      fill="var(--panel-accent, var(--accent))"
+    />
+    <text
+      x="278"
+      y="84"
+      textAnchor="end"
+      fill="var(--panel-accent, var(--accent))"
+      fontSize="10"
+      fontWeight="700"
+    >
+      A+
+    </text>
+    {/* Row 2: Second picked stock */}
+    <circle cx="86" cy="108" r="4" fill="var(--panel-accent, var(--accent))" fillOpacity="0.7" />
+    <text x="98" y="112" fill="currentColor" fontSize="10.5" fontWeight="500">
+      2454 · Selected
+    </text>
+    <rect
+      x="208"
+      y="105"
+      width="44"
+      height="6"
+      rx="3"
+      fill="var(--panel-accent, var(--accent))"
+      fillOpacity="0.7"
+    />
+    <text
+      x="278"
+      y="112"
+      textAnchor="end"
+      fill="currentColor"
+      fillOpacity="0.7"
+      fontSize="10"
+      fontWeight="600"
+    >
+      A
+    </text>
+    {/* Row 3: Filtered candidate */}
+    <circle cx="86" cy="136" r="4" fill="currentColor" fillOpacity="0.22" />
+    <text x="98" y="140" fill="currentColor" fillOpacity="0.52" fontSize="10.5">
+      2317 · Hold
+    </text>
+    <rect x="208" y="133" width="28" height="6" rx="3" fill="currentColor" fillOpacity="0.18" />
+    <text x="278" y="140" textAnchor="end" fill="currentColor" fillOpacity="0.45" fontSize="10">
+      B
     </text>
   </svg>
 );
@@ -476,13 +535,12 @@ const StageExpansionVisual = () => (
 );
 
 export const ProjectPanelVisual = ({ index, title }) => {
-  const uid = useId().replace(/:/g, '');
   const visuals = [
     <FlightTicketVisual key="0" />,
     <TableTennisVisual key="1" />,
     <PatientCareVisual key="2" />,
     <ParcelLockerVisual key="3" />,
-    <StockBotVisual key="4" uid={uid} />,
+    <PortfolioPickVisual key="4" />,
     <StageExpansionVisual key="5" />,
   ];
 
