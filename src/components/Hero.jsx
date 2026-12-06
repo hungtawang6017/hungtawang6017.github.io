@@ -64,7 +64,7 @@ const Hero = () => {
           data-moment="cursor-spotlight"
           data-moment-opts='{"rest": [0.74, 0.34], "radius": 460}'
         >
-          <div className="hero__text span-6">
+          <div className="hero__text span-5">
             <p className="hero__kicker">
               <span className="dot" aria-hidden="true" />
               {language === 'zh'

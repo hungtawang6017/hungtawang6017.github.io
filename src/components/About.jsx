@@ -33,7 +33,7 @@ const About = () => {
         </div>
 
         <div className="grid about-split">
-          <div className="about-bio span-6">
+          <div className="about-bio span-5">
             <p>{t.text1}</p>
             <p>{t.text2}</p>
           </div>

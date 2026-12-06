@@ -17,7 +17,7 @@ const Skills = () => {
         </div>
 
         <div className="grid grid--middle">
-          <div className="span-6 skills-rows">
+          <div className="span-5 skills-rows">
             <ul className="rows">
               {t.items.map((skill, index) => (
                 <li key={index} className={`skill-item skill-item--${index}`}>

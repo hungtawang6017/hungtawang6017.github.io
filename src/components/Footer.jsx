@@ -14,7 +14,7 @@ const Footer = () => {
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="grid grid--top">
-            <div className="span-6">
+            <div className="span-5">
               <div className="section-head">
                 <h2 id="close-h">
                   {c.title} <span className="muted">{c.subtitle}</span>
