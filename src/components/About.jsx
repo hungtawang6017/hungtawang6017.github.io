@@ -17,18 +17,15 @@ const About = () => {
           <p className="about-statement">
             {language === 'zh' ? (
               <>
-                堅實的<strong className="pillar-1">數學與邏輯</strong>是解決問題的核心素養，
-                <strong className="pillar-2">程式</strong>
-                是執行的媒介，而管理意涵則是<strong className="pillar-3">凝聚團隊</strong>
-                創造商業價值的橋樑。
+                我習慣用<strong className="pillar-1">數學與邏輯</strong>拆解問題，以
+                <strong className="pillar-2">程式</strong>落地驗證，再從
+                <strong className="pillar-3">財會與管理</strong>視角衡量每項決策的真實價值。
               </>
             ) : (
               <>
-                Solid <strong className="pillar-1">mathematics</strong> and{' '}
-                <strong className="pillar-1">logic</strong> anchor the work;{' '}
-                <strong className="pillar-2">code</strong> executes it, and{' '}
-                <strong className="pillar-3">management</strong> insight turns models into business
-                advantage.
+                I break down problems with <strong className="pillar-1">math and logic</strong>,
+                validate them in <strong className="pillar-2">code</strong>, and weigh every
+                trade-off through <strong className="pillar-3">finance and business impact</strong>.
               </>
             )}
           </p>
@@ -51,12 +48,14 @@ const About = () => {
                     {language === 'zh' ? '國立臺灣大學' : 'National Taiwan University'}
                     <small>
                       {language === 'zh'
-                        ? '工業工程學研究所 碩士生'
+                        ? '工業工程學研究所 碩士'
                         : 'M.S., Institute of Industrial Engineering'}
                     </small>
                   </span>
                 </div>
-                <span className="rows__value">{language === 'zh' ? '在學中' : 'Present'}</span>
+                <span className="rows__value">
+                  {language === 'zh' ? '碩士畢業' : 'M.S. Graduate'}
+                </span>
               </li>
               <li>
                 <div>

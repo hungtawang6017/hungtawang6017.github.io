@@ -21,7 +21,7 @@ const Footer = () => {
                 </h2>
               </div>
               <a className="btn btn--primary" href={`mailto:${c.email}`}>
-                {language === 'zh' ? '寫信聯絡我' : 'Send an email'}
+                {language === 'zh' ? '寄信與我聯繫' : 'Send an email'}
                 <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
                   <path className="m-arrow__stem" d="M1 6h8" />
                   <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
@@ -76,8 +76,8 @@ const Footer = () => {
               </a>
               <p className="footer__lede">
                 {language === 'zh'
-                  ? '工業工程與財務會計跨領域研究 · 臺灣'
-                  : 'Industrial Engineering & Accounting · Taiwan'}
+                  ? '臺大工工所碩士 · 成大會計與工資管雙學位'
+                  : 'NTU IE M.S. Graduate · NCKU Accounting & IIM'}
               </p>
             </div>
 

@@ -68,7 +68,7 @@ const Hero = () => {
             <p className="hero__kicker">
               <span className="dot" aria-hidden="true" />
               {language === 'zh'
-                ? '臺大工工所碩士 · 成大會計與工資管雙學位'
+                ? '臺大工工所碩士畢業 · 成大會計與工資管雙學位'
                 : 'NTU Industrial Engineering M.S. · NCKU Double B.S.'}
             </p>
             <h1 id="hero-h">
@@ -78,8 +78,8 @@ const Hero = () => {
             </h1>
             <p className="hero__lead">
               {language === 'zh'
-                ? `${t.name}，結合財務會計成本分析與深度學習最佳化，解決定價與商業決策問題。`
-                : `${t.name} bridges financial rigor and deep learning for dynamic pricing, optimization, and applied data science.`}
+                ? `我是${t.name}，剛從臺大工工所畢業。結合財會成本敏感度與最佳化、機器學習技術，打造能落地的商業決策系統。`
+                : `I'm ${t.name}, a recent NTU Industrial Engineering M.S. graduate combining accounting rigor with optimization and ML to build practical decision systems.`}
             </p>
             <div className="btn-row">
               <a href="#projects" className="btn btn--primary">
