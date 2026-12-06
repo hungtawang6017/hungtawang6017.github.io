@@ -546,3 +546,288 @@ export const ProjectPanelVisual = ({ index, title }) => {
     </div>
   );
 };
+
+// Works 0: Chrome T-Rex jumping over cactus with AI autopilot arc
+const DinoRunnerVisual = () => (
+  <svg viewBox="0 0 360 190" aria-hidden="true">
+    {/* Desert horizon line */}
+    <line
+      x1="44"
+      y1="146"
+      x2="316"
+      y2="146"
+      stroke="currentColor"
+      strokeOpacity="0.22"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+    {/* Jump trajectory arc */}
+    <path
+      d="M98 118 C142 54, 198 54, 246 118"
+      fill="none"
+      stroke="var(--panel-accent, var(--accent))"
+      strokeWidth="2"
+      strokeDasharray="4 4"
+      strokeLinecap="round"
+    />
+    {/* Stylized T-Rex silhouette mid-jump */}
+    <g fill="var(--panel-accent, var(--accent))" transform="translate(88, 72)">
+      <rect x="16" y="0" width="22" height="14" rx="4" />
+      <rect x="30" y="10" width="8" height="4" rx="1.5" />
+      <circle cx="23" cy="5" r="2" fill="var(--panel-accent-ink, var(--accent-ink))" />
+      <rect x="8" y="14" width="20" height="22" rx="5" />
+      <rect x="0" y="20" width="10" height="8" rx="3" />
+      <rect x="12" y="34" width="6" height="10" rx="2" />
+      <rect x="21" y="34" width="6" height="8" rx="2" />
+    </g>
+    {/* Cactus obstacle */}
+    <g fill="currentColor" fillOpacity="0.68" transform="translate(174, 108)">
+      <rect x="8" y="0" width="8" height="38" rx="4" />
+      <rect x="0" y="10" width="6" height="14" rx="3" />
+      <rect x="0" y="20" width="10" height="5" rx="2" />
+      <rect x="18" y="14" width="6" height="12" rx="3" />
+      <rect x="14" y="22" width="10" height="5" rx="2" />
+    </g>
+    {/* AI Autopilot pill */}
+    <rect
+      x="236"
+      y="42"
+      width="84"
+      height="24"
+      rx="12"
+      fill="var(--card)"
+      stroke="currentColor"
+      strokeOpacity="0.12"
+    />
+    <circle cx="250" cy="54" r="4" fill="var(--panel-accent, var(--accent))" />
+    <text x="260" y="58" fill="currentColor" fontSize="10.5" fontWeight="600">
+      ONNX AI
+    </text>
+  </svg>
+);
+
+// Works 1: Hand landmark skeleton mapped to hamster meme card
+const HamsterGestureVisual = () => (
+  <svg viewBox="0 0 360 190" aria-hidden="true">
+    {/* Left: Hand skeleton card */}
+    <rect
+      x="46"
+      y="42"
+      width="116"
+      height="106"
+      rx="16"
+      fill="var(--card)"
+      stroke="currentColor"
+      strokeOpacity="0.12"
+    />
+    {/* Palm & finger landmark lines */}
+    <g stroke="var(--panel-accent, var(--accent))" strokeWidth="2" strokeLinecap="round">
+      <line x1="104" y1="126" x2="82" y2="104" />
+      <line x1="104" y1="126" x2="90" y2="74" />
+      <line x1="104" y1="126" x2="104" y2="66" />
+      <line x1="104" y1="126" x2="118" y2="74" />
+      <line x1="104" y1="126" x2="130" y2="90" />
+    </g>
+    {/* Landmark dots */}
+    <g fill="var(--panel-accent, var(--accent))">
+      <circle cx="104" cy="126" r="4.5" />
+      <circle cx="82" cy="104" r="3" />
+      <circle cx="90" cy="74" r="3" />
+      <circle cx="104" cy="66" r="3" />
+      <circle cx="118" cy="74" r="3" />
+      <circle cx="130" cy="90" r="3" />
+    </g>
+    {/* Flow connector */}
+    <path
+      d="M170 95 H194"
+      fill="none"
+      stroke="var(--panel-accent, var(--accent))"
+      strokeWidth="2"
+      strokeDasharray="3 3"
+      strokeLinecap="round"
+    />
+    {/* Right: Hamster meme output card */}
+    <rect
+      x="202"
+      y="42"
+      width="112"
+      height="106"
+      rx="16"
+      fill="var(--card)"
+      stroke="currentColor"
+      strokeOpacity="0.12"
+    />
+    {/* Cute rounded hamster head */}
+    <circle cx="240" cy="72" r="9" fill="var(--panel-accent, var(--accent))" fillOpacity="0.35" />
+    <circle cx="276" cy="72" r="9" fill="var(--panel-accent, var(--accent))" fillOpacity="0.35" />
+    <circle cx="258" cy="92" r="24" fill="var(--panel-accent, var(--accent))" fillOpacity="0.22" />
+    <circle cx="250" cy="88" r="2.8" fill="currentColor" fillOpacity="0.82" />
+    <circle cx="266" cy="88" r="2.8" fill="currentColor" fillOpacity="0.82" />
+    <ellipse cx="258" cy="95" rx="3.5" ry="2.5" fill="var(--panel-accent, var(--accent))" />
+    <text
+      x="258"
+      y="132"
+      textAnchor="middle"
+      fill="currentColor"
+      fillOpacity="0.65"
+      fontSize="10"
+      fontWeight="600"
+    >
+      Gesture Matched
+    </text>
+  </svg>
+);
+
+// Works 2: NPV / IRR Financial Calculator & Cash-Flow Bars
+const WasmCalcVisual = () => (
+  <svg viewBox="0 0 360 190" aria-hidden="true">
+    {/* Calculator panel */}
+    <rect
+      x="56"
+      y="34"
+      width="248"
+      height="122"
+      rx="16"
+      fill="var(--card)"
+      stroke="currentColor"
+      strokeOpacity="0.12"
+    />
+    {/* Header badges */}
+    <rect x="74" y="48" width="54" height="22" rx="11" fill="var(--panel-accent, var(--accent))" />
+    <text
+      x="101"
+      y="63"
+      textAnchor="middle"
+      fill="var(--panel-accent-ink, var(--accent-ink))"
+      fontSize="10.5"
+      fontWeight="700"
+    >
+      NPV
+    </text>
+    <rect x="136" y="48" width="54" height="22" rx="11" fill="currentColor" fillOpacity="0.08" />
+    <text x="163" y="63" textAnchor="middle" fill="currentColor" fontSize="10.5" fontWeight="600">
+      IRR
+    </text>
+    <text
+      x="286"
+      y="63"
+      textAnchor="end"
+      fill="currentColor"
+      fillOpacity="0.55"
+      fontSize="10"
+      fontWeight="600"
+    >
+      Wasm PWA
+    </text>
+    {/* Cash-flow baseline */}
+    <line
+      x1="74"
+      y1="118"
+      x2="286"
+      y2="118"
+      stroke="currentColor"
+      strokeOpacity="0.18"
+      strokeWidth="1.5"
+    />
+    {/* Initial outlay bar (below baseline) */}
+    <rect x="86" y="118" width="26" height="24" rx="4" fill="currentColor" fillOpacity="0.22" />
+    {/* Positive cash-flow bars */}
+    <rect
+      x="132"
+      y="100"
+      width="26"
+      height="18"
+      rx="4"
+      fill="var(--panel-accent, var(--accent))"
+      fillOpacity="0.45"
+    />
+    <rect
+      x="178"
+      y="92"
+      width="26"
+      height="26"
+      rx="4"
+      fill="var(--panel-accent, var(--accent))"
+      fillOpacity="0.68"
+    />
+    <rect x="224" y="82" width="26" height="36" rx="4" fill="var(--panel-accent, var(--accent))" />
+  </svg>
+);
+
+// Works 3: Travel Atlas interactive map route
+const TravelAtlasVisual = () => (
+  <svg viewBox="0 0 360 190" aria-hidden="true">
+    {/* Map card */}
+    <rect
+      x="54"
+      y="36"
+      width="252"
+      height="118"
+      rx="16"
+      fill="var(--card)"
+      stroke="currentColor"
+      strokeOpacity="0.12"
+    />
+    {/* Subtle map grid */}
+    <line x1="54" y1="76" x2="306" y2="76" stroke="currentColor" strokeOpacity="0.06" />
+    <line x1="54" y1="116" x2="306" y2="116" stroke="currentColor" strokeOpacity="0.06" />
+    <line x1="138" y1="36" x2="138" y2="154" stroke="currentColor" strokeOpacity="0.06" />
+    <line x1="222" y1="36" x2="222" y2="154" stroke="currentColor" strokeOpacity="0.06" />
+    {/* Route path */}
+    <path
+      d="M104 120 C142 70, 206 124, 256 76"
+      fill="none"
+      stroke="var(--panel-accent, var(--accent))"
+      strokeWidth="2.5"
+      strokeDasharray="5 4"
+      strokeLinecap="round"
+    />
+    {/* Origin pin */}
+    <circle cx="104" cy="120" r="8" fill="var(--panel-accent, var(--accent))" fillOpacity="0.24" />
+    <circle cx="104" cy="120" r="4.5" fill="var(--panel-accent, var(--accent))" />
+    <text
+      x="104"
+      y="140"
+      textAnchor="middle"
+      fill="currentColor"
+      fillOpacity="0.68"
+      fontSize="10"
+      fontWeight="600"
+    >
+      Taipei
+    </text>
+    {/* Mid waypoint */}
+    <circle cx="180" cy="96" r="4" fill="currentColor" fillOpacity="0.45" />
+    {/* Destination pin */}
+    <circle cx="256" cy="76" r="10" fill="var(--panel-accent, var(--accent))" fillOpacity="0.24" />
+    <circle cx="256" cy="76" r="5.5" fill="var(--panel-accent, var(--accent))" />
+    <text
+      x="256"
+      y="58"
+      textAnchor="middle"
+      fill="currentColor"
+      fillOpacity="0.72"
+      fontSize="10"
+      fontWeight="600"
+    >
+      Kyoto
+    </text>
+  </svg>
+);
+
+export const WorkPanelVisual = ({ index, title }) => {
+  const visuals = [
+    <DinoRunnerVisual key="0" />,
+    <HamsterGestureVisual key="1" />,
+    <WasmCalcVisual key="2" />,
+    <TravelAtlasVisual key="3" />,
+  ];
+
+  return (
+    <div className="panel panel--top panel--wide" role="img" aria-label={title}>
+      <div className="project-diagram-wrap">
+        <figure className="drawing project-diagram">{visuals[index % visuals.length]}</figure>
+      </div>
+    </div>
+  );
+};

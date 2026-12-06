@@ -532,6 +532,25 @@ html[data-theme='dark'] .skills-stage {
 }
 
 /* Keep group grid tight to its content and reduce excessive gap between project rows */
+main > section#works {
+  height: auto;
+  min-height: 0;
+}
+
+main > section#works > .wrap {
+  height: auto;
+}
+
+.works-grid {
+  row-gap: var(--s-6);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .work-card {
+    grid-column: auto / span 6;
+  }
+}
+
 @media (min-width: 1024px) {
   main > section#projects.g2 {
     height: auto;

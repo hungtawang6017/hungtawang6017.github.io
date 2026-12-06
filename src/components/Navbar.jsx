@@ -4,7 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import { content } from '../data/content';
 import { Menu, X, Moon, Sun } from 'lucide-react';
 
-const SECTION_IDS = ['about', 'skills', 'projects', 'experience'];
+const SECTION_IDS = ['about', 'skills', 'projects', 'works', 'experience'];
 
 const Navbar = () => {
   const { language, toggleLanguage } = useLanguage();
@@ -98,6 +98,16 @@ const Navbar = () => {
               onClick={closeMenu}
             >
               {t.projects}
+            </a>
+          </div>
+          <div className="nav__item">
+            <a
+              href="#works"
+              className="nav__link"
+              aria-current={activeId === 'works' ? 'page' : undefined}
+              onClick={closeMenu}
+            >
+              {t.works}
             </a>
           </div>
           <div className="nav__item">

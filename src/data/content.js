@@ -10,6 +10,7 @@ export const content = {
       about: '關於我',
       skills: '技能專長',
       projects: '專案實作',
+      works: '我的作品',
       contact: '聯絡方式',
     },
 
@@ -129,6 +130,42 @@ export const content = {
       ],
     },
 
+    // --- 我的作品（線上互動應用） ---
+    works: {
+      title: '我的作品',
+      subtitle: '可直接在瀏覽器互動體驗的網頁應用與模型展示',
+      items: [
+        {
+          title: 'T-Rex Runner AI — 小恐龍自動通關',
+          desc: '將 PyTorch 訓練的 Dueling DDQN 強化學習模型匯出為 ONNX，透過 ONNX Runtime Web 在瀏覽器即時讀取障礙物狀態並自動跳躍閃避。',
+          tags: ['PyTorch', 'Dueling DDQN', 'ONNX Web'],
+          linkText: '開啟線上作品',
+          url: 'https://hungtawang.github.io/t-rex-runner/',
+        },
+        {
+          title: 'Hamster Detect — 智能倉鼠手勢互動系統',
+          desc: '結合 MediaPipe 21 節點 3D 手部追蹤與向量夾角、外積演算法，在瀏覽器端即時辨識手勢與手心朝向，對應切換可愛倉鼠迷因。',
+          tags: ['MediaPipe', 'Edge AI', 'Vite'],
+          linkText: '開啟線上作品',
+          url: 'https://hungtawang.github.io/Hamster_Detect/',
+        },
+        {
+          title: 'NPV / IRR 財務計算機 (Wasm PWA)',
+          desc: '以 C++17 撰寫核心現金流運算引擎並透過 Emscripten 編譯為 WebAssembly，支援離線安裝使用的零後端 PWA 財務工具。',
+          tags: ['C++17', 'WebAssembly', 'PWA'],
+          linkText: '開啟線上作品',
+          url: 'https://hungtawang.github.io/NPV-IRR-Calculator/',
+        },
+        {
+          title: 'Travel Atlas — 旅遊行程地圖誌',
+          desc: '彙整台灣、日本與韓國行程的純靜態旅遊規劃平台，整合每日時程表、Leaflet 互動路線地圖與自動化資料驗證。',
+          tags: ['Static Web', 'Leaflet', 'CI Validation'],
+          linkText: '開啟線上作品',
+          url: 'https://hungtawang.github.io/travel/',
+        },
+      ],
+    },
+
     // --- 聯絡資訊 ---
     contact: {
       title: '聯絡與交流',
@@ -165,6 +202,7 @@ export const content = {
       about: 'About',
       skills: 'Skills',
       projects: 'Projects',
+      works: 'Works',
       contact: 'Contact',
     },
 
@@ -280,6 +318,42 @@ export const content = {
           image: '/images/project_agent.jpg',
           linkText: 'Read project note',
           url: 'https://hungtawang.github.io/2021/10/02/NCKU_Business_Competition',
+        },
+      ],
+    },
+
+    // --- Selected Works (Live Web Apps) ---
+    works: {
+      title: 'Selected Works',
+      subtitle: 'Live web apps and browser-based AI demos you can try directly',
+      items: [
+        {
+          title: 'T-Rex Runner AI (Dueling DDQN × ONNX)',
+          desc: 'Exports a PyTorch Dueling DDQN reinforcement learning agent to ONNX, reading live obstacle states in the browser via ONNX Runtime Web.',
+          tags: ['PyTorch', 'Dueling DDQN', 'ONNX Web'],
+          linkText: 'Open live demo',
+          url: 'https://hungtawang.github.io/t-rex-runner/',
+        },
+        {
+          title: 'Hamster Detect — Edge AI Gesture System',
+          desc: 'Runs MediaPipe 21-point 3D hand tracking in-browser with 3D vector dot and cross-product math to map gestures into hamster memes.',
+          tags: ['MediaPipe', 'Edge AI', 'Vite'],
+          linkText: 'Open live demo',
+          url: 'https://hungtawang.github.io/Hamster_Detect/',
+        },
+        {
+          title: 'NPV / IRR Financial Calculator (Wasm PWA)',
+          desc: 'Compiles a decoupled C++17 cash-flow math engine to WebAssembly via Emscripten, delivering an offline-capable zero-backend PWA.',
+          tags: ['C++17', 'WebAssembly', 'PWA'],
+          linkText: 'Open live demo',
+          url: 'https://hungtawang.github.io/NPV-IRR-Calculator/',
+        },
+        {
+          title: 'Travel Atlas — Itinerary & Map Planner',
+          desc: 'Zero-build static travel planner covering Taiwan, Japan, and South Korea with daily schedules, Leaflet route maps, and schema CI checks.',
+          tags: ['Static Web', 'Leaflet', 'CI Validation'],
+          linkText: 'Open live demo',
+          url: 'https://hungtawang.github.io/travel/',
         },
       ],
     },

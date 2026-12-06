@@ -94,6 +94,9 @@ const Footer = () => {
                   <a href="#projects">{nav.projects}</a>
                 </li>
                 <li>
+                  <a href="#works">{nav.works}</a>
+                </li>
+                <li>
                   <a href="#experience">{language === 'zh' ? '工作經歷' : 'Experience'}</a>
                 </li>
               </ul>

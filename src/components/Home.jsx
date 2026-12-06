@@ -3,6 +3,7 @@ import Hero from './Hero';
 import About from './About';
 import Skills from './Skills';
 import Projects from './Projects';
+import Works from './Works';
 
 const Home = () => {
   return (
@@ -11,6 +12,7 @@ const Home = () => {
       <About />
       <Skills />
       <Projects />
+      <Works />
     </>
   );
 };
