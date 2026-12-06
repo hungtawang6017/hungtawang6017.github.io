@@ -531,8 +531,17 @@ html[data-theme='dark'] .skills-stage {
   color: var(--ink);
 }
 
-/* Keep group grid tight to its content so cards stay compact without internal gaps */
+/* Keep group grid tight to its content and reduce excessive gap between project rows */
 @media (min-width: 1024px) {
+  main > section#projects.g2 {
+    height: auto;
+    min-height: 0;
+  }
+  main > section#projects.g2 > .wrap {
+    height: auto;
+    grid-template-rows: auto auto;
+    row-gap: var(--s-6);
+  }
   main > section.g2 > .wrap > .group > .grid:last-child {
     align-self: start;
     flex: 0 0 auto;
