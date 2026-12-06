@@ -17,14 +17,18 @@ const About = () => {
           <p className="about-statement">
             {language === 'zh' ? (
               <>
-                堅實的<strong>數學與邏輯</strong>是解決問題的核心素養，<strong>程式</strong>
-                是執行的媒介，而管理意涵則是<strong>凝聚團隊</strong>創造商業價值的橋樑。
+                堅實的<strong className="pillar-1">數學與邏輯</strong>是解決問題的核心素養，
+                <strong className="pillar-2">程式</strong>
+                是執行的媒介，而管理意涵則是<strong className="pillar-3">凝聚團隊</strong>
+                創造商業價值的橋樑。
               </>
             ) : (
               <>
-                Solid <strong>mathematics</strong> and <strong>logic</strong> anchor the work;{' '}
-                <strong>code</strong> executes it, and <strong>management</strong> insight turns
-                models into business advantage.
+                Solid <strong className="pillar-1">mathematics</strong> and{' '}
+                <strong className="pillar-1">logic</strong> anchor the work;{' '}
+                <strong className="pillar-2">code</strong> executes it, and{' '}
+                <strong className="pillar-3">management</strong> insight turns models into business
+                advantage.
               </>
             )}
           </p>

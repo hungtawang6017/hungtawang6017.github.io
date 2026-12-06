@@ -20,12 +20,14 @@ const Skills = () => {
           <div className="span-6 skills-rows">
             <ul className="rows">
               {t.items.map((skill, index) => (
-                <li key={index}>
+                <li key={index} className={`skill-item skill-item--${index}`}>
                   <span className="rows__name">
                     {skill.title}
                     <small>{skill.desc}</small>
                   </span>
-                  <span className="rows__value muted">0{index + 1}</span>
+                  <span className="rows__value muted">
+                    <span className="skill-dot" aria-hidden="true" />0{index + 1}
+                  </span>
                 </li>
               ))}
             </ul>

@@ -10,7 +10,7 @@ function applyThemeAttributes(theme) {
   root.setAttribute('data-mode', theme === 'dark' ? 'dark' : 'light');
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', theme === 'dark' ? '#0d1117' : '#f4f6f9');
+    meta.setAttribute('content', theme === 'dark' ? '#0f1418' : '#f1f4f6');
   }
   if (typeof window !== 'undefined' && window.tasteBackgrounds?.detect) {
     window.tasteBackgrounds.detect();

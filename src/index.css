@@ -65,7 +65,7 @@
   }
 }
 
-/* Dark mode surfaces & sky mesh panel ground */
+/* Dark mode surfaces & warm-sand mesh panel ground */
 html[data-theme='dark'] {
   --card: var(--p-surface);
 }
@@ -75,14 +75,120 @@ html[data-theme='dark'] .panel:not([data-fx], .panel--device) {
   background-image:
     radial-gradient(
       70% 90% at 14% 0%,
-      color-mix(in oklab, var(--ground-surface) 92%, #1d4ed8),
+      color-mix(in oklab, var(--ground-surface) 92%, var(--ground-accent)),
       transparent 72%
     ),
     radial-gradient(
       60% 80% at 100% 100%,
-      color-mix(in oklab, var(--ground-accent) 26%, var(--ground-bg)),
+      color-mix(in oklab, var(--ground-accent) 28%, var(--ground-bg)),
       transparent 74%
     );
+}
+
+/* Harmonious secondary accents (light + dark): terracotta, mint, sky, ochre, teal, coral */
+:root {
+  --c-terracotta: #b84a27;
+  --c-mint: #0e7a5f;
+  --c-sky: #2563ab;
+  --c-ochre: #a8640c;
+  --c-teal: #0d7480;
+  --c-coral: #b83b52;
+}
+
+html[data-theme='dark'] {
+  --c-terracotta: #f28b66;
+  --c-mint: #4cd4a9;
+  --c-sky: #74b0ff;
+  --c-ochre: #eab34d;
+  --c-teal: #38c9c2;
+  --c-coral: #f07b90;
+}
+
+/* Distinct editorial color fields per project card (no purple/violet) */
+.proj-theme-0 {
+  --ground-bg: #f3e2d6;
+  --ground-surface: #fbf2ec;
+  --ground-accent: #e07b53;
+  --panel-accent: #b84a27;
+  --panel-accent-ink: #ffffff;
+}
+.proj-theme-1 {
+  --ground-bg: #d7ebe3;
+  --ground-surface: #eef7f3;
+  --ground-accent: #359d7a;
+  --panel-accent: #0e7a5f;
+  --panel-accent-ink: #ffffff;
+}
+.proj-theme-2 {
+  --ground-bg: #dae6f5;
+  --ground-surface: #eef4fc;
+  --ground-accent: #4c86d6;
+  --panel-accent: #2563ab;
+  --panel-accent-ink: #ffffff;
+}
+.proj-theme-3 {
+  --ground-bg: #f3e7c8;
+  --ground-surface: #fcf6e6;
+  --ground-accent: #d4962a;
+  --panel-accent: #a8640c;
+  --panel-accent-ink: #ffffff;
+}
+.proj-theme-4 {
+  --ground-bg: #d4eaee;
+  --ground-surface: #ebf7f9;
+  --ground-accent: #24929e;
+  --panel-accent: #0d7480;
+  --panel-accent-ink: #ffffff;
+}
+.proj-theme-5 {
+  --ground-bg: #f4dce0;
+  --ground-surface: #fcf0f2;
+  --ground-accent: #d86c80;
+  --panel-accent: #b83b52;
+  --panel-accent-ink: #ffffff;
+}
+
+html[data-theme='dark'] .proj-theme-0 {
+  --ground-bg: #271b16;
+  --ground-surface: #38251d;
+  --ground-accent: #d97752;
+  --panel-accent: #f28b66;
+  --panel-accent-ink: #1a110d;
+}
+html[data-theme='dark'] .proj-theme-1 {
+  --ground-bg: #15251f;
+  --ground-surface: #1e352c;
+  --ground-accent: #38a883;
+  --panel-accent: #4cd4a9;
+  --panel-accent-ink: #0c1914;
+}
+html[data-theme='dark'] .proj-theme-2 {
+  --ground-bg: #162130;
+  --ground-surface: #203147;
+  --ground-accent: #5292e6;
+  --panel-accent: #74b0ff;
+  --panel-accent-ink: #0d1520;
+}
+html[data-theme='dark'] .proj-theme-3 {
+  --ground-bg: #262014;
+  --ground-surface: #362d1b;
+  --ground-accent: #d49a2a;
+  --panel-accent: #eab34d;
+  --panel-accent-ink: #1a1509;
+}
+html[data-theme='dark'] .proj-theme-4 {
+  --ground-bg: #142428;
+  --ground-surface: #1d3439;
+  --ground-accent: #2ea6b0;
+  --panel-accent: #38c9c2;
+  --panel-accent-ink: #0a1618;
+}
+html[data-theme='dark'] .proj-theme-5 {
+  --ground-bg: #28191d;
+  --ground-surface: #3a2329;
+  --ground-accent: #d96d81;
+  --panel-accent: #f07b90;
+  --panel-accent-ink: #1c0e12;
 }
 
 /* Crisp visible contrast on secondary pill buttons across light & dark grounds */
@@ -187,7 +293,18 @@ html[data-buttons='pill'] .btn--secondary:hover {
 
 .about-statement strong {
   font-weight: 600;
-  color: var(--accent);
+}
+
+.about-statement .pillar-1 {
+  color: var(--c-teal);
+}
+
+.about-statement .pillar-2 {
+  color: var(--c-terracotta);
+}
+
+.about-statement .pillar-3 {
+  color: var(--c-mint);
 }
 
 .about-split {
@@ -236,6 +353,39 @@ html[data-buttons='pill'] .btn--secondary:hover {
 }
 
 /* Skills split: readable hairline list left, interactive pulsing diagram.js hub right */
+.skill-item .rows__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--c-teal);
+}
+
+.skill-item--0 .skill-dot {
+  background: var(--c-teal);
+}
+.skill-item--1 .skill-dot {
+  background: var(--c-terracotta);
+}
+.skill-item--2 .skill-dot {
+  background: var(--c-sky);
+}
+.skill-item--3 .skill-dot {
+  background: var(--c-mint);
+}
+.skill-item--4 .skill-dot {
+  background: var(--c-ochre);
+}
+.skill-item--5 .skill-dot {
+  background: var(--c-coral);
+}
+
 .skills-rows .rows__name {
   font-size: var(--t-body);
 }
@@ -268,7 +418,7 @@ html[data-buttons='pill'] .btn--secondary:hover {
 
 .project-card > .panel--top {
   aspect-ratio: 16 / 9;
-  margin-bottom: var(--s-3);
+  margin-bottom: 10px;
 }
 
 .project-diagram-wrap {
@@ -297,20 +447,21 @@ html[data-buttons='pill'] .btn--secondary:hover {
 }
 
 .project-card__foot {
-  margin-top: var(--s-3);
-  padding-top: var(--s-1);
+  margin-top: 10px;
+  padding-top: 0;
 }
 
 .project-card__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2);
+  gap: 6px;
 }
 
 .project-card__tag {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
+  gap: 6px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: color-mix(in oklab, var(--ink) 4%, transparent);
   border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
@@ -318,6 +469,15 @@ html[data-buttons='pill'] .btn--secondary:hover {
   font-weight: 500;
   color: var(--muted);
   line-height: 1.3;
+}
+
+.project-card__tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--panel-accent, var(--accent));
+  opacity: 0.85;
 }
 
 .project-card .card__link {

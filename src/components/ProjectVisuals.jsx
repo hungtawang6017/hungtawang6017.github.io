@@ -64,8 +64,8 @@ const PricingCurveVisual = ({ uid }) => (
   <svg viewBox="0 0 360 190" aria-hidden="true">
     <defs>
       <linearGradient id={`p-grad-${uid}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
-        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.02" />
+        <stop offset="0%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0.28" />
+        <stop offset="100%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0.02" />
       </linearGradient>
     </defs>
     <g stroke="currentColor" strokeOpacity="0.14" strokeWidth="1">
@@ -87,12 +87,12 @@ const PricingCurveVisual = ({ uid }) => (
     <path
       d="M42 138 C108 112, 168 46, 236 58 C272 64, 298 92, 318 118"
       fill="none"
-      stroke="var(--accent)"
+      stroke="var(--panel-accent, var(--accent))"
       strokeWidth="2.6"
       strokeLinecap="round"
     />
-    <circle cx="194" cy="58" r="9" fill="var(--accent)" fillOpacity="0.18" />
-    <circle cx="194" cy="58" r="4.5" fill="var(--accent)" />
+    <circle cx="194" cy="58" r="9" fill="var(--panel-accent, var(--accent))" fillOpacity="0.18" />
+    <circle cx="194" cy="58" r="4.5" fill="var(--panel-accent, var(--accent))" />
     <text x="42" y="34" fill="currentColor" fillOpacity="0.72" fontSize="11.5" fontWeight="500">
       Optimal Price Trajectory p*(t)
     </text>
@@ -104,8 +104,8 @@ const SpectrogramVisual = ({ uid }) => (
     <defs>
       <linearGradient id={`s-grad-${uid}`} x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stopColor="currentColor" stopOpacity="0.4" />
-        <stop offset="65%" stopColor="var(--accent)" stopOpacity="0.95" />
-        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.7" />
+        <stop offset="65%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0.7" />
       </linearGradient>
     </defs>
     <path
@@ -121,8 +121,16 @@ const SpectrogramVisual = ({ uid }) => (
       <rect x="196" y="98" width="114" height="10" rx="5" />
       <rect x="196" y="120" width="84" height="10" rx="5" />
     </g>
-    <rect x="196" y="76" width="68" height="10" rx="5" fill="var(--accent)" />
-    <rect x="196" y="98" width="92" height="10" rx="5" fill="var(--accent)" fillOpacity="0.65" />
+    <rect x="196" y="76" width="68" height="10" rx="5" fill="var(--panel-accent, var(--accent))" />
+    <rect
+      x="196"
+      y="98"
+      width="92"
+      height="10"
+      rx="5"
+      fill="var(--panel-accent, var(--accent))"
+      fillOpacity="0.65"
+    />
     <text x="196" y="40" fill="currentColor" fillOpacity="0.72" fontSize="11.5" fontWeight="500">
       FFT + CNN / LightGBM
     </text>
@@ -141,12 +149,12 @@ const CloudAgentFlowVisual = () => (
     <text x="62" y="99" textAnchor="middle" fill="currentColor" fontSize="10.5" fontWeight="600">
       Stream
     </text>
-    <rect x="130" y="73" width="58" height="44" rx="14" fill="var(--accent)" />
+    <rect x="130" y="73" width="58" height="44" rx="14" fill="var(--panel-accent, var(--accent))" />
     <text
       x="159"
       y="99"
       textAnchor="middle"
-      fill="var(--accent-ink)"
+      fill="var(--panel-accent-ink, var(--accent-ink))"
       fontSize="11"
       fontWeight="600"
     >
@@ -175,8 +183,8 @@ const SpatialLiftVisual = ({ uid }) => (
   <svg viewBox="0 0 360 190" aria-hidden="true">
     <defs>
       <linearGradient id={`b-grad-${uid}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="var(--accent)" stopOpacity="1" />
-        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.45" />
+        <stop offset="0%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="1" />
+        <stop offset="100%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0.45" />
       </linearGradient>
     </defs>
     <line x1="42" y1="150" x2="318" y2="150" stroke="currentColor" strokeOpacity="0.16" />
@@ -187,12 +195,19 @@ const SpatialLiftVisual = ({ uid }) => (
     <path
       d="M83 104 C132 92, 194 74, 261 36"
       fill="none"
-      stroke="var(--accent)"
+      stroke="var(--panel-accent, var(--accent))"
       strokeWidth="2"
       strokeDasharray="3 4"
       strokeLinecap="round"
     />
-    <text x="261" y="29" textAnchor="middle" fill="var(--accent)" fontSize="12.5" fontWeight="700">
+    <text
+      x="261"
+      y="29"
+      textAnchor="middle"
+      fill="var(--panel-accent, var(--accent))"
+      fontSize="12.5"
+      fontWeight="700"
+    >
       7.5x
     </text>
     <text x="48" y="34" fill="currentColor" fillOpacity="0.72" fontSize="11.5" fontWeight="500">
@@ -208,12 +223,19 @@ const PortfolioTreeVisual = () => (
       <path d="M180 68 L180 112" />
       <path d="M180 68 C180 88, 284 80, 284 112" />
     </g>
-    <rect x="126" y="34" width="108" height="34" rx="17" fill="var(--accent)" />
+    <rect
+      x="126"
+      y="34"
+      width="108"
+      height="34"
+      rx="17"
+      fill="var(--panel-accent, var(--accent))"
+    />
     <text
       x="180"
       y="55"
       textAnchor="middle"
-      fill="var(--accent-ink)"
+      fill="var(--panel-accent-ink, var(--accent-ink))"
       fontSize="12"
       fontWeight="600"
     >
@@ -242,8 +264,8 @@ const BreakEvenVisual = ({ uid }) => (
   <svg viewBox="0 0 360 190" aria-hidden="true">
     <defs>
       <linearGradient id={`be-grad-${uid}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.22" />
-        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+        <stop offset="0%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0.22" />
+        <stop offset="100%" stopColor="var(--panel-accent, var(--accent))" stopOpacity="0" />
       </linearGradient>
     </defs>
     <line x1="42" y1="150" x2="318" y2="150" stroke="currentColor" strokeOpacity="0.16" />
@@ -263,12 +285,12 @@ const BreakEvenVisual = ({ uid }) => (
       y1="142"
       x2="310"
       y2="42"
-      stroke="var(--accent)"
+      stroke="var(--panel-accent, var(--accent))"
       strokeWidth="2.6"
       strokeLinecap="round"
     />
-    <circle cx="168" cy="96" r="9" fill="var(--accent)" fillOpacity="0.18" />
-    <circle cx="168" cy="96" r="4.5" fill="var(--accent)" />
+    <circle cx="168" cy="96" r="9" fill="var(--panel-accent, var(--accent))" fillOpacity="0.18" />
+    <circle cx="168" cy="96" r="4.5" fill="var(--panel-accent, var(--accent))" />
     <text x="48" y="34" fill="currentColor" fillOpacity="0.72" fontSize="11.5" fontWeight="500">
       Break-Even &amp; Expansion
     </text>

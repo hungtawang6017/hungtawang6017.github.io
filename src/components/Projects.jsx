@@ -6,7 +6,7 @@ import { ProjectPanelVisual } from './ProjectVisuals';
 const ProjectCard = ({ project, index }) => (
   <a
     href={project.url}
-    className="card card--row project-card span-4"
+    className={`card card--row project-card proj-theme-${index % 6} span-4`}
     target="_blank"
     rel="noopener noreferrer"
   >
