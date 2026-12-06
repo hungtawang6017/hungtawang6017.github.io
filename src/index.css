@@ -400,11 +400,20 @@ html[data-buttons='pill'] .btn--secondary:hover {
 }
 
 .skills-stage {
+  --ground-bg: #dbe9eb;
+  --ground-surface: #eef6f7;
+  --ground-accent: #2ea1ad;
   position: relative;
   border-radius: var(--r-lg);
   min-height: 580px;
   overflow: hidden;
   border: 1px solid var(--line);
+}
+
+html[data-theme='dark'] .skills-stage {
+  --ground-bg: #132226;
+  --ground-surface: #1b3036;
+  --ground-accent: #2ca8b0;
 }
 
 .skills-stage > .dg {
