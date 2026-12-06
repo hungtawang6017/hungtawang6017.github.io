@@ -7,14 +7,18 @@ function applyThemeAttributes(theme) {
   const root = document.documentElement;
   root.setAttribute('data-theme', theme);
   root.setAttribute('data-tone', theme);
+  root.setAttribute('data-mode', theme === 'dark' ? 'dark' : 'light');
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', theme === 'dark' ? '#1e1d1b' : '#eeecea');
+    meta.setAttribute('content', theme === 'dark' ? '#0d1117' : '#f4f6f9');
+  }
+  if (typeof window !== 'undefined' && window.tasteBackgrounds?.detect) {
+    window.tasteBackgrounds.detect();
   }
 }
 
 export const ThemeProvider = ({ children }) => {
-  // Default to the light three-stones palette; persist explicit visitor choice.
+  // Default to the crisp light slate palette; persist explicit visitor preference.
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('theme') || 'light';
     applyThemeAttributes(saved);

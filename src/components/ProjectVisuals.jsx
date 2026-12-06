@@ -1,185 +1,291 @@
-import React from 'react';
+import React, { useEffect, useId, useRef } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
-export const DomainDiagram = () => (
-  <figure
-    className="drawing skills-diagram"
-    style={{ '--ar': '1.35' }}
-    role="img"
-    aria-label="Interdisciplinary framework connecting Operations Research, Deep Learning, and Financial Management"
-  >
-    <svg viewBox="0 0 540 400" aria-hidden="true">
-      <g className="dim">
-        <line x1="40" y1="50" x2="500" y2="50" />
-        <line x1="40" y1="350" x2="500" y2="350" />
-        <line x1="270" y1="30" x2="270" y2="370" strokeDasharray="4 4" />
-      </g>
-      <g className="part">
-        <rect className="fill" x="48" y="88" width="176" height="92" rx="10" />
-        <text x="68" y="126" fill="currentColor" fontSize="14" fontWeight="600">
-          Operations Research
-        </text>
-        <text x="68" y="150" fill="var(--muted)" fontSize="12">
-          MDP · Pricing · Gurobi
-        </text>
-      </g>
-      <g className="part">
-        <rect className="fill" x="48" y="218" width="176" height="92" rx="10" />
-        <text x="68" y="256" fill="currentColor" fontSize="14" fontWeight="600">
-          Financial Accounting
-        </text>
-        <text x="68" y="280" fill="var(--muted)" fontSize="12">
-          Cost · Audit · Valuation
-        </text>
-      </g>
-      <g className="dim">
-        <path className="ln" d="M224 134 C264 134, 276 200, 314 200" />
-        <path className="ln" d="M224 264 C264 264, 276 200, 314 200" />
-      </g>
-      <g className="part">
-        <rect className="acc" x="314" y="148" width="182" height="104" rx="12" />
-        <text x="336" y="190" fill="var(--accent-ink)" fontSize="15" fontWeight="600">
-          Decision Systems
-        </text>
-        <text x="336" y="216" fill="var(--accent-ink)" fontSize="12" opacity="0.9">
-          Deep Learning &amp; Optimization
-        </text>
-      </g>
-    </svg>
-  </figure>
-);
+const SKILLS_HUB_SPEC = {
+  layout: 'hub',
+  ground: 'rings glow',
+  curve: 'curve',
+  alt: 'Decision Systems hub connecting Python, PyTorch, PostgreSQL, AWS, Docker, React and GitHub.',
+  motion: { cycle: 3.4 },
+  center: {
+    label: 'Decision Systems',
+    icon: 'ui:cpu',
+    tone: 'accent',
+  },
+  spokes: [
+    { label: 'Python', icon: 'python' },
+    { label: 'PyTorch', icon: 'pytorch' },
+    { label: 'PostgreSQL', icon: 'postgres' },
+    { label: 'AWS', icon: 'aws' },
+    { label: 'Docker', icon: 'docker' },
+    { label: 'React', icon: 'react' },
+    { label: 'GitHub', icon: 'github' },
+  ],
+};
 
-const PROJECT_SVGS = [
-  // 0: Dynamic Pricing (Reference Price & Demand Curve)
+export const DomainDiagram = () => {
+  const { theme } = useTheme();
+  const hostRef = useRef(null);
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el) return;
+
+    let cancelled = false;
+    let instance = null;
+
+    const diagramUrl = '/assets/diagrams/diagram.js';
+    import(/* @vite-ignore */ diagramUrl)
+      .then((mod) => {
+        if (cancelled) return;
+        instance = mod.mount(el, SKILLS_HUB_SPEC, { iconBase: '/assets/icons/' });
+      })
+      .catch(() => {
+        // Fallback already handled via accessible aria-label.
+      });
+
+    return () => {
+      cancelled = true;
+      if (instance && typeof instance.destroy === 'function') {
+        instance.destroy();
+      }
+    };
+  }, [theme]);
+
+  return <div ref={hostRef} className="dg" role="img" aria-label={SKILLS_HUB_SPEC.alt} />;
+};
+
+const PricingCurveVisual = ({ uid }) => (
   <svg viewBox="0 0 360 190" aria-hidden="true">
-    <g className="dim">
-      <line x1="40" y1="152" x2="324" y2="152" />
-      <line x1="40" y1="30" x2="40" y2="152" />
-      <line x1="40" y1="92" x2="324" y2="92" strokeDasharray="3 4" />
+    <defs>
+      <linearGradient id={`p-grad-${uid}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
+        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.02" />
+      </linearGradient>
+    </defs>
+    <g stroke="currentColor" strokeOpacity="0.14" strokeWidth="1">
+      <line x1="36" y1="154" x2="324" y2="154" />
+      <line x1="36" y1="96" x2="324" y2="96" strokeDasharray="3 4" />
     </g>
-    <path className="ln" d="M48 52 C118 58, 178 118, 314 142" />
     <path
-      d="M48 134 C112 108, 178 44, 246 58 C278 65, 300 92, 314 114"
+      d="M42 138 C108 112, 168 46, 236 58 C272 64, 298 92, 318 118 L318 154 L42 154 Z"
+      fill={`url(#p-grad-${uid})`}
+    />
+    <path
+      d="M42 54 C112 60, 178 118, 318 144"
+      fill="none"
+      stroke="currentColor"
+      strokeOpacity="0.45"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+    />
+    <path
+      d="M42 138 C108 112, 168 46, 236 58 C272 64, 298 92, 318 118"
       fill="none"
       stroke="var(--accent)"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+    />
+    <circle cx="194" cy="58" r="9" fill="var(--accent)" fillOpacity="0.18" />
+    <circle cx="194" cy="58" r="4.5" fill="var(--accent)" />
+    <text x="42" y="34" fill="currentColor" fillOpacity="0.72" fontSize="11.5" fontWeight="500">
+      Optimal Price Trajectory p*(t)
+    </text>
+  </svg>
+);
+
+const SpectrogramVisual = ({ uid }) => (
+  <svg viewBox="0 0 360 190" aria-hidden="true">
+    <defs>
+      <linearGradient id={`s-grad-${uid}`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stopColor="currentColor" stopOpacity="0.4" />
+        <stop offset="65%" stopColor="var(--accent)" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.7" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M32 98 C44 98, 48 58, 56 58 C64 58, 66 136, 74 136 C82 136, 86 42, 94 42 C102 42, 106 142, 114 142 C122 142, 126 70, 134 70 C142 70, 146 118, 154 118 C162 118, 166 96, 178 96"
+      fill="none"
+      stroke={`url(#s-grad-${uid})`}
       strokeWidth="2.4"
       strokeLinecap="round"
     />
-    <circle cx="196" cy="59" r="5" fill="var(--accent)" />
-    <text x="48" y="34" fill="var(--muted)" fontSize="11">
-      Optimal Price Trajectory p*(t)
+    <g fill="currentColor" fillOpacity="0.16">
+      <rect x="196" y="54" width="128" height="10" rx="5" />
+      <rect x="196" y="76" width="96" height="10" rx="5" />
+      <rect x="196" y="98" width="114" height="10" rx="5" />
+      <rect x="196" y="120" width="84" height="10" rx="5" />
+    </g>
+    <rect x="196" y="76" width="68" height="10" rx="5" fill="var(--accent)" />
+    <rect x="196" y="98" width="92" height="10" rx="5" fill="var(--accent)" fillOpacity="0.65" />
+    <text x="196" y="40" fill="currentColor" fillOpacity="0.72" fontSize="11.5" fontWeight="500">
+      FFT + CNN / LightGBM
     </text>
-  </svg>,
-  // 1: AI CUP Table Tennis (Waveform -> Spectrogram -> Hybrid)
+  </svg>
+);
+
+const CloudAgentFlowVisual = () => (
   <svg viewBox="0 0 360 190" aria-hidden="true">
+    <g stroke="currentColor" strokeOpacity="0.28" strokeWidth="1.6" fill="none">
+      <path d="M84 95 C106 95, 108 95, 130 95" />
+      <path d="M188 95 C212 95, 212 62, 238 62" />
+      <path d="M188 95 L238 95" />
+      <path d="M188 95 C212 95, 212 128, 238 128" />
+    </g>
+    <circle cx="62" cy="95" r="22" fill="var(--card)" stroke="currentColor" strokeOpacity="0.16" />
+    <text x="62" y="99" textAnchor="middle" fill="currentColor" fontSize="10.5" fontWeight="600">
+      Stream
+    </text>
+    <rect x="130" y="73" width="58" height="44" rx="14" fill="var(--accent)" />
+    <text
+      x="159"
+      y="99"
+      textAnchor="middle"
+      fill="var(--accent-ink)"
+      fontSize="11"
+      fontWeight="600"
+    >
+      Bedrock
+    </text>
+    <g fill="var(--card)" stroke="currentColor" strokeOpacity="0.14">
+      <rect x="238" y="48" width="86" height="28" rx="14" />
+      <rect x="238" y="81" width="86" height="28" rx="14" />
+      <rect x="238" y="114" width="86" height="28" rx="14" />
+    </g>
+    <g fill="currentColor" fontSize="10.5" fontWeight="500" textAnchor="middle">
+      <text x="281" y="66">
+        AWS Kinesis
+      </text>
+      <text x="281" y="99">
+        S3 Storage
+      </text>
+      <text x="281" y="132">
+        Agent Reply
+      </text>
+    </g>
+  </svg>
+);
+
+const SpatialLiftVisual = ({ uid }) => (
+  <svg viewBox="0 0 360 190" aria-hidden="true">
+    <defs>
+      <linearGradient id={`b-grad-${uid}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="var(--accent)" stopOpacity="1" />
+        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.45" />
+      </linearGradient>
+    </defs>
+    <line x1="42" y1="150" x2="318" y2="150" stroke="currentColor" strokeOpacity="0.16" />
+    <rect x="64" y="114" width="38" height="36" rx="10" fill="currentColor" fillOpacity="0.14" />
+    <rect x="122" y="98" width="38" height="52" rx="10" fill="currentColor" fillOpacity="0.2" />
+    <rect x="180" y="82" width="38" height="68" rx="10" fill="currentColor" fillOpacity="0.26" />
+    <rect x="238" y="42" width="46" height="108" rx="12" fill={`url(#b-grad-${uid})`} />
     <path
-      className="ln"
-      d="M28 96 L46 96 L54 58 L64 134 L74 44 L84 144 L94 74 L104 112 L114 96 L132 96"
+      d="M83 104 C132 92, 194 74, 261 36"
+      fill="none"
+      stroke="var(--accent)"
+      strokeWidth="2"
+      strokeDasharray="3 4"
+      strokeLinecap="round"
     />
-    <path className="ln" d="M138 96 L158 96" />
-    <g className="part">
-      <rect className="fill" x="164" y="48" width="74" height="96" rx="6" />
-      <line x1="174" y1="74" x2="228" y2="74" stroke="var(--accent)" strokeWidth="4" />
-      <line x1="174" y1="92" x2="216" y2="92" stroke="currentColor" strokeWidth="4" />
-      <line x1="174" y1="110" x2="224" y2="110" stroke="var(--accent)" strokeWidth="4" />
-      <line x1="174" y1="128" x2="206" y2="128" stroke="currentColor" strokeWidth="4" />
-    </g>
-    <path className="ln" d="M238 96 L258 96" />
-    <rect className="acc" x="262" y="64" width="74" height="64" rx="8" />
-    <text x="275" y="92" fill="var(--accent-ink)" fontSize="12" fontWeight="600">
-      CNN +
-    </text>
-    <text x="272" y="110" fill="var(--accent-ink)" fontSize="11">
-      LightGBM
-    </text>
-  </svg>,
-  // 2: GenAI Hackathon (Camera -> Kinesis -> S3 -> Bedrock)
-  <svg viewBox="0 0 360 190" aria-hidden="true">
-    <rect className="fill" x="24" y="72" width="66" height="46" rx="6" />
-    <text x="37" y="99" fill="currentColor" fontSize="11">
-      Linux
-    </text>
-    <path className="ln" d="M90 95 L112 95" />
-    <rect className="fill" x="112" y="72" width="70" height="46" rx="6" />
-    <text x="125" y="99" fill="currentColor" fontSize="11">
-      Kinesis
-    </text>
-    <path className="ln" d="M182 95 L204 95" />
-    <rect className="acc" x="204" y="64" width="132" height="62" rx="8" />
-    <text x="220" y="92" fill="var(--accent-ink)" fontSize="12" fontWeight="600">
-      Bedrock Agent
-    </text>
-    <text x="220" y="110" fill="var(--accent-ink)" fontSize="11" opacity="0.9">
-      Lambda + S3
-    </text>
-  </svg>,
-  // 3: Chunghwa Post Big Data (ARIMA + Huff 7.5x Lift)
-  <svg viewBox="0 0 360 190" aria-hidden="true">
-    <g className="dim">
-      <line x1="42" y1="150" x2="322" y2="150" />
-    </g>
-    <rect className="fill" x="64" y="116" width="38" height="34" rx="4" />
-    <rect className="fill" x="122" y="102" width="38" height="48" rx="4" />
-    <rect className="fill" x="180" y="88" width="38" height="62" rx="4" />
-    <rect className="acc" x="238" y="40" width="46" height="110" rx="5" />
-    <text x="244" y="32" fill="var(--accent)" fontSize="12" fontWeight="600">
+    <text x="261" y="29" textAnchor="middle" fill="var(--accent)" fontSize="12.5" fontWeight="700">
       7.5x
     </text>
-    <text x="64" y="34" fill="var(--muted)" fontSize="11">
-      ARIMA + Huff Placement
+    <text x="48" y="34" fill="currentColor" fillOpacity="0.72" fontSize="11.5" fontWeight="500">
+      ARIMA + Huff Spatial Lift
     </text>
-  </svg>,
-  // 4: AHP + PCA Portfolio Bot
+  </svg>
+);
+
+const PortfolioTreeVisual = () => (
   <svg viewBox="0 0 360 190" aria-hidden="true">
-    <rect className="acc" x="134" y="32" width="92" height="34" rx="6" />
-    <text x="150" y="54" fill="var(--accent-ink)" fontSize="12" fontWeight="600">
-      AHP Rank
-    </text>
-    <path
-      className="ln"
-      d="M180 66 L180 86 M76 86 L284 86 M76 86 L76 106 M180 86 L180 106 M284 86 L284 106"
-    />
-    <rect className="fill" x="34" y="106" width="84" height="44" rx="6" />
-    <text x="56" y="132" fill="currentColor" fontSize="11">
-      TEJ
-    </text>
-    <rect className="fill" x="138" y="106" width="84" height="44" rx="6" />
-    <text x="164" y="132" fill="currentColor" fontSize="11">
-      PCA
-    </text>
-    <rect className="fill" x="242" y="106" width="84" height="44" rx="6" />
-    <text x="256" y="132" fill="currentColor" fontSize="11">
-      LINE Bot
-    </text>
-  </svg>,
-  // 5: NCKU Case Competition (Site & Break-Even Curve)
-  <svg viewBox="0 0 360 190" aria-hidden="true">
-    <g className="dim">
-      <line x1="44" y1="150" x2="318" y2="150" />
-      <line x1="44" y1="36" x2="44" y2="150" />
+    <g stroke="currentColor" strokeOpacity="0.26" strokeWidth="1.6" fill="none">
+      <path d="M180 68 C180 88, 76 80, 76 112" />
+      <path d="M180 68 L180 112" />
+      <path d="M180 68 C180 88, 284 80, 284 112" />
     </g>
+    <rect x="126" y="34" width="108" height="34" rx="17" fill="var(--accent)" />
+    <text
+      x="180"
+      y="55"
+      textAnchor="middle"
+      fill="var(--accent-ink)"
+      fontSize="12"
+      fontWeight="600"
+    >
+      AHP Ranking
+    </text>
+    <g fill="var(--card)" stroke="currentColor" strokeOpacity="0.14">
+      <rect x="36" y="112" width="80" height="36" rx="18" />
+      <rect x="140" y="112" width="80" height="36" rx="18" />
+      <rect x="244" y="112" width="80" height="36" rx="18" />
+    </g>
+    <g fill="currentColor" fontSize="11" fontWeight="500" textAnchor="middle">
+      <text x="76" y="134">
+        TEJ SQL
+      </text>
+      <text x="180" y="134">
+        PCA
+      </text>
+      <text x="284" y="134">
+        LINE Bot
+      </text>
+    </g>
+  </svg>
+);
+
+const BreakEvenVisual = ({ uid }) => (
+  <svg viewBox="0 0 360 190" aria-hidden="true">
+    <defs>
+      <linearGradient id={`be-grad-${uid}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.22" />
+        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <line x1="42" y1="150" x2="318" y2="150" stroke="currentColor" strokeOpacity="0.16" />
+    <path d="M168 96 L310 42 L310 68 Z" fill={`url(#be-grad-${uid})`} />
     <line
-      x1="54"
+      x1="50"
       y1="120"
-      x2="306"
+      x2="310"
       y2="68"
       stroke="currentColor"
-      strokeWidth="1.6"
-      strokeDasharray="4 3"
+      strokeOpacity="0.5"
+      strokeWidth="1.75"
+      strokeDasharray="4 4"
     />
-    <line x1="54" y1="142" x2="306" y2="42" stroke="var(--accent)" strokeWidth="2.4" />
-    <circle cx="164" cy="98" r="5" fill="var(--accent)" />
-    <text x="56" y="34" fill="var(--muted)" fontSize="11">
+    <line
+      x1="50"
+      y1="142"
+      x2="310"
+      y2="42"
+      stroke="var(--accent)"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+    />
+    <circle cx="168" cy="96" r="9" fill="var(--accent)" fillOpacity="0.18" />
+    <circle cx="168" cy="96" r="4.5" fill="var(--accent)" />
+    <text x="48" y="34" fill="currentColor" fillOpacity="0.72" fontSize="11.5" fontWeight="500">
       Break-Even &amp; Expansion
     </text>
-  </svg>,
-];
-
-export const ProjectPanelVisual = ({ index, title }) => (
-  <div className="panel panel--top panel--wide" role="img" aria-label={title}>
-    <div className="project-diagram-wrap">
-      <figure className="drawing project-diagram">
-        {PROJECT_SVGS[index % PROJECT_SVGS.length]}
-      </figure>
-    </div>
-  </div>
+  </svg>
 );
+
+export const ProjectPanelVisual = ({ index, title }) => {
+  const uid = useId().replace(/:/g, '');
+  const visuals = [
+    <PricingCurveVisual key="0" uid={uid} />,
+    <SpectrogramVisual key="1" uid={uid} />,
+    <CloudAgentFlowVisual key="2" />,
+    <SpatialLiftVisual key="3" uid={uid} />,
+    <PortfolioTreeVisual key="4" />,
+    <BreakEvenVisual key="5" uid={uid} />,
+  ];
+
+  return (
+    <div className="panel panel--top panel--wide" role="img" aria-label={title}>
+      <div className="project-diagram-wrap">
+        <figure className="drawing project-diagram">{visuals[index % visuals.length]}</figure>
+      </div>
+    </div>
+  );
+};

@@ -1,102 +1,147 @@
 /* ============================================================
    index.css — Hung-Ta Wang Portfolio Theme
-   Dealt system: three-stones palette + newsreader pairing
+   Software / AI Research System: Geist + Noto Sans TC, round pill geometry
    ============================================================ */
 
 :root {
-  /* Dealt three-stones palette (warm stone ground + WCAG-AA darkened sage-olive accent) */
-  --p-bg: #eeecea;
-  --p-surface: #e4e1dd;
-  --p-ink: #333231;
-  --p-muted: #575450;
-  --p-accent: #47573f;
-  --p-accent-ink: #ffffff;
-  --p-action: #47573f;
-  --p-action-ink: #ffffff;
-  --p-inv-bg: #333231;
-  --p-inv-surface: #3e3d3c;
-  --p-inv-ink: #eeecea;
-  --p-inv-muted: #adaba9;
-  --p-inv-accent: #eeecea;
-  --p-inv-accent-ink: #333231;
-  --p-inv-action: #eeecea;
-  --p-inv-action-ink: #333231;
+  /* Fonts: crisp neo-grotesk + monospace + sans-serif Traditional Chinese */
+  --font-display: 'Geist', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  --font-text: 'Geist', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 1;
 
-  /* Dealt newsreader pairing + Traditional Chinese editorial fallbacks */
-  --font-display: 'Newsreader', 'Noto Serif TC', Georgia, serif;
-  --font-text: 'Hanken Grotesk', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.018em;
-  --display-tracking-xl: -0.025em;
-  --ly-scale: 1.04;
+  /* Standard 1280px container at 1440px (matches rhythm 80px/24px split), expanding on 1600px+ */
+  --gut: 80px;
+  --container: 1280px;
+  --gutter: 24px;
+
+  /* Comfortable, legible editorial-technical type scale */
+  --t-h2: clamp(28px, 1.3vw + 22px, 40px);
+  --t-h3: clamp(22px, 0.5vw + 20px, 28px);
+  --t-lead: clamp(18.5px, 0.35vw + 16px, 22px);
+  --t-card: clamp(18.5px, 0.2vw + 17.5px, 21px);
+  --t-body: clamp(16.5px, 0.22vw + 15px, 18.5px);
+  --t-small: clamp(14.5px, 0.14vw + 13.5px, 16px);
+  --t-label: 13px;
+
+  /* Floating cards on light ground */
+  --card: #ffffff;
 }
 
-/* Optional dark mode toggle */
+@media (max-width: 639px) {
+  :root {
+    --gut: 24px;
+    --gutter: 12px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root {
+    --gut: 48px;
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gut: 80px;
+    --container: 1280px;
+    --gutter: 24px;
+    --t-lead: clamp(19px, 0.35vw + 16px, 22px);
+    --t-card: clamp(19px, 0.2vw + 17.5px, 21px);
+    --t-h3: 26px;
+  }
+}
+
+/* Widen container cleanly on 1600px+ monitors (1920px/ultrawide) without dead side voids */
+@media (min-width: 1600px) {
+  :root {
+    --gut: 64px;
+    --container: min(1560px, 100% - 2 * var(--gut));
+    --gutter: 32px;
+  }
+}
+
+/* Dark mode surfaces & sky mesh panel ground */
 html[data-theme='dark'] {
-  --p-bg: #1e1d1b;
-  --p-surface: #282724;
-  --p-ink: #eeecea;
-  --p-muted: #b0ada7;
-  --p-accent: #95ad88;
-  --p-accent-ink: #1e1d1b;
-  --p-action: #95ad88;
-  --p-action-ink: #1e1d1b;
-  --p-inv-bg: #141312;
-  --p-inv-surface: #1e1d1b;
-  --p-inv-ink: #eeecea;
-  --p-inv-muted: #a29f99;
-  --p-inv-accent: #95ad88;
-  --p-inv-accent-ink: #141312;
-  --p-inv-action: #eeecea;
-  --p-inv-action-ink: #141312;
+  --card: var(--p-surface);
 }
 
-/* Keep word-highlight resting color at >= 4.5:1 contrast on warm stone ground */
-.mo-wh .mo-w {
-  color: var(--muted);
+html[data-theme='dark'] .panel:not([data-fx], .panel--device) {
+  background-color: var(--ground-bg);
+  background-image:
+    radial-gradient(
+      70% 90% at 14% 0%,
+      color-mix(in oklab, var(--ground-surface) 92%, #1d4ed8),
+      transparent 72%
+    ),
+    radial-gradient(
+      60% 80% at 100% 100%,
+      color-mix(in oklab, var(--ground-accent) 26%, var(--ground-bg)),
+      transparent 74%
+    );
 }
 
-/* React mount root stays transparent to body > header/main/footer layout */
+/* Crisp visible contrast on secondary pill buttons across light & dark grounds */
+html[data-buttons='pill'] .btn--secondary {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+html[data-buttons='pill'] .btn--secondary:hover {
+  background: color-mix(in oklab, var(--card) 92%, var(--ink));
+  border-color: color-mix(in oklab, var(--ink) 35%, transparent);
+}
+
+/* Keep React mount root transparent to body > header/main/footer layout */
 #root {
   display: contents;
 }
 
-/* Navbar utility controls (Language & Theme toggles) */
+/* Soft unified pill utility control in Navbar (replaces square boxy buttons) */
 .nav__controls {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 5%, var(--bg));
+  border: 1px solid var(--line);
 }
 
 .nav__icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  height: 40px;
-  padding: 0 var(--s-3);
-  border-radius: var(--r-btn);
-  border: 1px solid var(--line-strong);
+  min-width: 38px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0;
   background: transparent;
   color: var(--ink);
-  font-size: var(--t-small);
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
   transition:
     background-color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+    color var(--dur) var(--ease);
 }
 
 .nav__icon-btn:hover {
-  background: color-mix(in oklab, var(--ink) 6%, var(--bg));
-  border-color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
 }
 
 @media (max-width: 1023px) {
   .nav.is-open .nav__controls {
     display: flex;
     justify-content: center;
-    gap: var(--s-3);
+    gap: var(--s-2);
+    padding: 4px;
   }
   .nav.is-open .nav__icon-btn {
     flex: 1 1 0;
@@ -116,24 +161,33 @@ html[data-theme='dark'] {
     height: 18px;
   }
   .nav:not(.is-open) .nav__actions .btn {
-    padding-inline: var(--s-2);
-    font-size: 13px;
+    padding-inline: var(--s-3);
+    font-size: 13.5px;
   }
 }
 
-/* Hero portrait framing */
+/* Hero portrait framing & soft badge */
+.hero--split .hero__media {
+  border-radius: var(--r-lg);
+}
+
 .hero--split .hero__media img {
   object-position: 50% 22%;
 }
 
 /* About + Experience editorial balance */
 .about-statement {
-  max-width: 960px;
+  max-width: 58ch;
+  font-size: var(--t-lead);
+  line-height: 1.6;
+  color: var(--ink);
+  font-weight: 400;
+  margin-top: var(--s-2);
 }
 
-.about-statement .mo-wh__text {
-  font-size: clamp(22px, 1.2vw + 17px, 30px);
-  line-height: 1.28;
+.about-statement strong {
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .about-split {
@@ -148,9 +202,9 @@ html[data-theme='dark'] {
 
 .about-bio p {
   font-size: var(--t-body);
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--ink);
-  max-width: 58ch;
+  max-width: 54ch;
 }
 
 .about-resume {
@@ -162,9 +216,13 @@ html[data-theme='dark'] {
   color: var(--muted);
 }
 
+.about-resume .rows__name {
+  font-size: var(--t-body);
+}
+
 .about-resume .rows__name small {
   display: block;
-  margin-top: 2px;
+  margin-top: 4px;
   font-weight: 400;
   font-size: var(--t-small);
   color: var(--muted);
@@ -173,40 +231,44 @@ html[data-theme='dark'] {
 .about-resume__desc {
   margin-top: var(--s-2);
   font-size: var(--t-small);
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--muted);
 }
 
-/* Skills split: text left (span-5), visual diagram right (span-6 start-7) */
-.skills-frame {
-  padding: var(--s-5);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-
-.skills-diagram {
-  width: 100%;
-  aspect-ratio: 4 / 3;
+/* Skills split: readable hairline list left, interactive pulsing diagram.js hub right */
+.skills-rows .rows__name {
+  font-size: var(--t-body);
 }
 
 .skills-rows .rows__name small {
   display: block;
-  margin-top: 2px;
+  margin-top: 4px;
   font-weight: 400;
   font-size: var(--t-small);
   color: var(--muted);
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
-/* Project card diagram panel + clean natural stacking (no empty middle gap) */
+.skills-stage {
+  position: relative;
+  border-radius: var(--r-lg);
+  min-height: 580px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.skills-stage > .dg {
+  --dg-node: var(--card);
+}
+
+/* Project card diagram panel + pill tags + natural spacing */
 .project-card {
   gap: 0;
 }
 
 .project-card > .panel--top {
   aspect-ratio: 16 / 9;
-  margin-bottom: var(--s-4);
+  margin-bottom: var(--s-3);
 }
 
 .project-diagram-wrap {
@@ -223,9 +285,20 @@ html[data-theme='dark'] {
   aspect-ratio: auto;
 }
 
+.project-card .card__title {
+  font-size: var(--t-card);
+  line-height: 1.38;
+  font-weight: 600;
+}
+
+.project-card .card__text {
+  font-size: clamp(15px, 0.15vw + 14px, 16.5px);
+  line-height: 1.6;
+}
+
 .project-card__foot {
-  margin-top: var(--s-4);
-  padding-top: var(--s-2);
+  margin-top: var(--s-3);
+  padding-top: var(--s-1);
 }
 
 .project-card__tags {
@@ -237,10 +310,12 @@ html[data-theme='dark'] {
 .project-card__tag {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
   font-size: var(--t-label);
+  font-weight: 500;
   color: var(--muted);
   line-height: 1.3;
 }
@@ -258,7 +333,7 @@ html[data-theme='dark'] {
   }
 }
 
-/* Tablet (640-1023): flatten 2 groups into one balanced 2x3 grid so every row has 2 equal cards */
+/* Tablet (640-1023): flatten 2 groups into a balanced 2x3 grid */
 @media (min-width: 640px) and (max-width: 1023px) {
   main > section#projects.g2 > .wrap {
     display: grid;
@@ -282,11 +357,9 @@ html[data-theme='dark'] {
   main > section#projects.g2 > .wrap .card.project-card > .panel--top {
     aspect-ratio: 6 / 5;
   }
-  #about {
-    --h: 2;
-  }
-  .skills-frame {
+  .skills-stage {
     margin-top: var(--s-5);
+    min-height: 440px;
   }
 }
 
@@ -304,19 +377,16 @@ html[data-theme='dark'] {
 }
 
 @media (max-width: 639px) {
-  .about-statement .mo-wh__text {
-    font-size: 22px;
-    line-height: 1.3;
+  .about-statement {
+    font-size: 18px;
+    line-height: 1.55;
   }
   .about-split {
     margin-top: var(--s-5);
     row-gap: var(--s-5);
   }
-  .skills-frame {
-    padding: var(--s-3);
-  }
-  .skills-diagram {
-    aspect-ratio: 1 / 1;
+  .skills-stage {
+    min-height: 460px;
   }
   .closing__cta .rows > li {
     grid-template-columns: minmax(0, 1fr);

@@ -6,25 +6,58 @@ const Hero = () => {
   const { language } = useLanguage();
   const t = content[language].hero;
   const heroRef = useRef(null);
+  const frameRef = useRef(null);
 
   useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-    el.classList.add('is-entered');
+    const heroEl = heroRef.current;
+    const frameEl = frameRef.current;
+    if (!heroEl || !frameEl) return;
+    heroEl.classList.add('is-entered');
     document.documentElement.classList.add('m-enter-done');
+
+    let cancelled = false;
+    let instance = null;
+
+    delete frameEl.__momentP;
+    frameEl.removeAttribute('data-moment-mounted');
+
+    const momentsUrl = '/assets/moments/moments.js';
+    import(/* @vite-ignore */ momentsUrl)
+      .then((mod) => {
+        if (cancelled) return null;
+        return mod.mount(frameEl);
+      })
+      .then((res) => {
+        if (!cancelled && res && typeof res.destroy === 'function') {
+          instance = res;
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      if (instance && typeof instance.destroy === 'function') {
+        instance.destroy();
+      }
+    };
   }, []);
 
   return (
     <section
       ref={heroRef}
-      className="hero hero--split"
+      className="hero hero--split bg-halo"
       id="home"
       data-enter
       aria-labelledby="hero-h"
     >
       <div className="wrap">
-        <div className="hero-text grid hero__grid">
-          <div className="hero__text span-5">
+        <div
+          ref={frameRef}
+          className="hero-text grid hero__grid"
+          data-moment="cursor-spotlight"
+          data-moment-opts='{"rest": [0.74, 0.34], "radius": 460}'
+        >
+          <div className="hero__text span-6">
             <p className="hero__kicker">
               <span className="dot" aria-hidden="true" />
               {language === 'zh'
@@ -42,20 +75,15 @@ const Hero = () => {
                 : `${t.name} bridges financial rigor and deep learning for dynamic pricing, optimization, and applied data science.`}
             </p>
             <div className="btn-row">
-              <a
-                href="https://hungtawang.github.io/"
-                className="btn btn--primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.viewProjects}
+              <a href="#projects" className="btn btn--primary">
+                {language === 'zh' ? '查看精選專案' : 'Explore projects'}
                 <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
                   <path className="m-arrow__stem" d="M1 6h8" />
                   <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                 </svg>
               </a>
-              <a href="#projects" className="btn btn--secondary">
-                {language === 'zh' ? '查看專案經歷' : 'See selected work'}
+              <a href="#about" className="btn btn--secondary">
+                {language === 'zh' ? '關於我與經歷' : 'About & experience'}
               </a>
             </div>
           </div>

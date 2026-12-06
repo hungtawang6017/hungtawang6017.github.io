@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="zh-TW" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<html
+  lang="zh-TW"
+  data-type="software"
+  data-radius="round"
+  data-buttons="pill"
+  data-ground="sky"
+  data-motion
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="page-type" content="service" />
-    <meta name="site-kind" content="other" />
-    <meta name="theme-color" content="#eeecea" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#f4f6f9" />
     <title>Hung-Ta Wang — Operations Research, Data Science &amp; AI</title>
     <meta
       name="description"
@@ -23,17 +30,65 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/system.css" />
     <link rel="stylesheet" href="/assets/ui/cards.css" />
     <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
     <link rel="stylesheet" href="/assets/layout/layout.css" />
-    <link rel="stylesheet" href="/assets/moments/word-highlight/moment.css" />
+    <link rel="stylesheet" href="/assets/moments/cursor-spotlight/moment.css" />
     <link rel="modulepreload" href="/assets/moments/moments.js" />
     <link rel="modulepreload" href="/assets/moments/lib.js" />
-    <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+    <link rel="modulepreload" href="/assets/moments/cursor-spotlight/moment.js" />
+    <link rel="modulepreload" href="/assets/diagrams/diagram.js" />
+    <style>
+      :root {
+        --p-bg: #f4f6f9;
+        --p-surface: #e8ecf2;
+        --p-ink: #0f172a;
+        --p-muted: #475569;
+        --p-accent: #2546d8;
+        --p-accent-ink: #ffffff;
+        --p-action: #2546d8;
+        --p-action-ink: #ffffff;
+        --p-inv-bg: #0d1117;
+        --p-inv-surface: #151b24;
+        --p-inv-ink: #edf1f7;
+        --p-inv-muted: #94a3b8;
+        --p-inv-accent: #6ea8fe;
+        --p-inv-accent-ink: #0d1117;
+        --p-inv-action: #6ea8fe;
+        --p-inv-action-ink: #0d1117;
+      }
+      html[data-theme='dark'] {
+        --p-bg: #0d1117;
+        --p-surface: #151b24;
+        --p-ink: #edf1f7;
+        --p-muted: #94a3b8;
+        --p-accent: #6ea8fe;
+        --p-accent-ink: #0d1117;
+        --p-action: #6ea8fe;
+        --p-action-ink: #0d1117;
+        --p-inv-bg: #e8ecf2;
+        --p-inv-surface: #f4f6f9;
+        --p-inv-ink: #0f172a;
+        --p-inv-muted: #475569;
+        --p-inv-accent: #2546d8;
+        --p-inv-accent-ink: #ffffff;
+        --p-inv-action: #2546d8;
+        --p-inv-action-ink: #ffffff;
+        --ground-bg: #162032;
+        --ground-surface: #1f2d45;
+        --ground-ink: #e2e8f0;
+        --ground-muted: #94a3b8;
+        --ground-accent: #6ea8fe;
+      }
+    </style>
+    <script src="/assets/backgrounds/backgrounds.js"></script>
     <script>
       window.__momentsManual = true;
       document.documentElement.classList.add('m-enter', 'mo-js');

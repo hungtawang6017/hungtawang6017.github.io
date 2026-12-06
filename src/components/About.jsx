@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { content } from '../data/content';
 
@@ -6,72 +6,32 @@ const About = () => {
   const { language } = useLanguage();
   const t = content[language].about;
   const exp = content[language].experience;
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    let cancelled = false;
-    let instance = null;
-
-    delete el.__momentP;
-    el.removeAttribute('data-moment-mounted');
-    el.classList.remove('mo-wh');
-
-    const momentsUrl = '/assets/moments/moments.js';
-    import(/* @vite-ignore */ momentsUrl)
-      .then((mod) => {
-        if (cancelled) return null;
-        return mod.mount(el);
-      })
-      .then((res) => {
-        if (!cancelled && res && typeof res.destroy === 'function') {
-          instance = res;
-        }
-      })
-      .catch(() => {
-        el.classList.add('mo-safe');
-      });
-
-    return () => {
-      cancelled = true;
-      if (instance) instance.destroy();
-    };
-  }, [language]);
 
   return (
-    <section
-      ref={sectionRef}
-      className="section"
-      id="about"
-      data-moment="word-highlight"
-      aria-labelledby="about-h"
-    >
+    <section className="section" id="about" data-statement="true" aria-labelledby="about-h">
       <div className="wrap">
         <div className="section-head">
           <h2 id="about-h">
             {t.title}. <span className="muted">{t.subtitle}</span>
           </h2>
-        </div>
-
-        <div className="about-statement" key={language}>
-          {language === 'zh' ? (
-            <p className="mo-wh__text">
-              堅實的 <strong>數學與邏輯</strong> 是解決問題的核心素養， <strong>程式</strong>{' '}
-              是執行的媒介，而管理意涵則是 <strong>凝聚團隊</strong> 創造商業價值的橋樑。
-            </p>
-          ) : (
-            <p className="mo-wh__text">
-              Solid <strong>mathematics</strong> and <strong>logic</strong> anchor the work;{' '}
-              <strong>code</strong> executes it, and <strong>management</strong> insight turns
-              models into business advantage.
-            </p>
-          )}
+          <p className="about-statement">
+            {language === 'zh' ? (
+              <>
+                堅實的<strong>數學與邏輯</strong>是解決問題的核心素養，<strong>程式</strong>
+                是執行的媒介，而管理意涵則是<strong>凝聚團隊</strong>創造商業價值的橋樑。
+              </>
+            ) : (
+              <>
+                Solid <strong>mathematics</strong> and <strong>logic</strong> anchor the work;{' '}
+                <strong>code</strong> executes it, and <strong>management</strong> insight turns
+                models into business advantage.
+              </>
+            )}
+          </p>
         </div>
 
         <div className="grid about-split">
-          <div className="about-bio span-5">
+          <div className="about-bio span-6">
             <p>{t.text1}</p>
             <p>{t.text2}</p>
           </div>
