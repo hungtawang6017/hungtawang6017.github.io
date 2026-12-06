@@ -64,11 +64,11 @@
     --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
 
     /* Spacing */
-    --spacing-xs: 0.75rem;
-    --spacing-sm: 1.25rem;
-    --spacing-md: 2.5rem;
-    --spacing-lg: 4.5rem;
-    --spacing-xl: 7rem;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 5rem;
 
     /* Typography */
     --font-primary: 'Inter', system-ui, sans-serif;
@@ -208,7 +208,8 @@ a:hover {
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border-bottom: 1px solid rgba(128, 128, 128, 0.2);
-    padding: var(--spacing-sm) 0;
+    background-color: var(--color-bg); /* 將背景移至最外層 */
+    padding: 0;
     transition: all var(--transition-normal);
 }
 
@@ -274,7 +275,7 @@ a:hover {
 
 /* Theme Toggle Button */
 .theme-toggle {
-    background: var(--color-bg-glass);
+    background: transparent;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--color-border);
@@ -292,7 +293,7 @@ a:hover {
 }
 
 .theme-toggle:hover {
-    background: var(--color-bg-secondary);
+    background: rgba(0, 0, 0, 0.05);
     border-color: var(--color-primary);
     transform: scale(1.05);
     box-shadow: var(--shadow-sm);
@@ -473,10 +474,8 @@ a:hover {
    Section Styles
    =================================== */
 section {
-    min-height: 70vh; /* 從 100vh 縮小，減少視覺垂直長度 */
-    /* Top padding accounts for header (60px) + visual spacing */
-    /* Bottom padding is larger (20vh) to push the centered content upwards */
-    padding: calc(60px + 1rem) var(--spacing-md) 4rem; /* 縮小 padding-top 從 2rem 到 1rem */
+    min-height: auto;
+    padding: clamp(3rem, 8vh, 5rem) var(--spacing-md);
     display: flex;
     align-items: center;
     /* Center horizontally */
@@ -498,6 +497,34 @@ section {
     flex-direction: column;
     justify-content: flex-start;
     box-sizing: border-box;
+}
+
+/* Social Links - 聯絡我下方的圓形按鈕 */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 3rem !important; /* 增加按鈕之間的間距，強制覆蓋行內樣式 */
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-secondary);
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
 }
 
 .section-header {
@@ -592,9 +619,10 @@ section {
 /* ===================================
    Skills Section
    =================================== */
-.skills-grid {
+.skills-grid,
+.projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: var(--spacing-sm);
     margin-top: var(--spacing-sm);
     flex-shrink: 1;
@@ -659,7 +687,8 @@ section {
 .reveal-on-scroll {
     opacity: 0;
     transform: translateY(30px);
-    transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+    /* 修正：分開 transition 屬性，避免全域 'all' 導致 hover 反應遲鈍 */
+    transition: opacity 1s cubic-bezier(0.5, 0, 0, 1), transform 1s cubic-bezier(0.5, 0, 0, 1);
     will-change: opacity, transform;
 }
 
@@ -681,12 +710,7 @@ section {
 }
 
 /* Component Placeholders (Will be specific in JSX) */
-section {
-    padding: 4rem 0 2rem; /* 從 6rem 縮小，且底部留一點就好 */
-    position: relative;
-    scroll-margin-top: 70px; /* 統一導覽偏移量 */
-    /* Offset for fixed navbar */
-}
+/* 已統一至上方 Section Styles 區塊 */
 
 /* ===================================
    Antigravity Card 元件
@@ -769,30 +793,21 @@ section {
 .nav-container.glass-pill {
     pointer-events: auto;
     max-width: 100% !important;
-    /* Full width */
     margin: 0;
-    background: var(--color-bg-glass);
-    /* Match theme glass background */
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: transparent !important; /* 內層改為透明 */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     padding: 1rem 2rem;
-    /* Comfortable internal spacing */
     border-radius: 0;
-    /* No rounded corners */
-    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
-    /* Bottom border only */
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    box-shadow: var(--shadow-sm);
+    border: none;
+    box-shadow: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
 [data-theme='dark'] .nav-container.glass-pill {
-    background: rgba(15, 23, 42, 0.85);
-    /* Matches --color-bg-glass */
+    background: transparent !important;
 }
 
 .nav-menu {
@@ -902,7 +917,12 @@ section {
     }
 
     .hero {
-        padding: var(--spacing-lg) var(--spacing-sm);
+        padding: var(--spacing-xl) var(--spacing-sm);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
 }
 
@@ -919,7 +939,7 @@ section {
 
     section {
         min-height: auto;
-        padding: var(--spacing-lg) var(--spacing-sm);
+        padding: 4rem var(--spacing-sm);
     }
 
     .hero {
