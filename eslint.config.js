@@ -6,7 +6,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 
 export default defineConfig([
-  globalIgnores(['dist', 'legacy', 'coverage', 'scratch']),
+  globalIgnores(['dist', 'legacy', 'coverage', 'scratch', 'public/assets']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
