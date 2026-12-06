@@ -17,20 +17,20 @@ import Footer from './Footer';
 import { Outlet } from 'react-router-dom';
 
 const Layout = () => {
-    return (
-        <div className="layout-wrapper">
-            {/* 頂部固定導覽列 */}
-            <Navbar />
+  return (
+    <div className="layout-wrapper">
+      {/* 頂部固定導覽列 */}
+      <Navbar />
 
-            {/* 主要內容區塊：子路由元件渲染於此 */}
-            <main className="main-content">
-                <Outlet />
-            </main>
+      {/* 主要內容區塊：子路由元件渲染於此 */}
+      <main className="main-content">
+        <Outlet />
+      </main>
 
-            {/* 底部版權列 */}
-            <Footer />
-        </div>
-    );
+      {/* 底部版權列 */}
+      <Footer />
+    </div>
+  );
 };
 
 export default Layout;

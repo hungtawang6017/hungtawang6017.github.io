@@ -5,10 +5,10 @@ pre-commit:
   parallel: true
   commands:
     prettier:
-      glob: "*.{js,jsx,css,json,md,html}"
+      glob: '*.{js,jsx,css,json,md,html}'
       run: npx prettier --check {staged_files}
     eslint:
-      glob: "*.{js,jsx}"
+      glob: '*.{js,jsx}'
       run: npx eslint --max-warnings 0 {staged_files}
 
 commit-msg:

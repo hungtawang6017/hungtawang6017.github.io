@@ -27,62 +27,124 @@ import { Mail, Phone, Github, Linkedin } from 'lucide-react';
 import useIntersectionObserver from '../hooks/useIntersectionObserver';
 
 const Contact = () => {
-    // 取得語言狀態以選擇對應文字
-    const { language } = useLanguage();
-    const t = content[language].contact;
+  // 取得語言狀態以選擇對應文字
+  const { language } = useLanguage();
+  const t = content[language].contact;
 
-    // 進場動畫 Hook：ref 綁定至 container
-    const [ref, isVisible] = useIntersectionObserver({ triggerOnce: true, threshold: 0.1 });
+  // 進場動畫 Hook：ref 綁定至 container
+  const [ref, isVisible] = useIntersectionObserver({ triggerOnce: true, threshold: 0.1 });
 
-    return (
-        <section className="contact" id="contact">
-            {/* 觀察目標：滾動進入後觸發動畫 */}
-            <div className="container" ref={ref}>
-                <div className={`contact-content reveal-on-scroll ${isVisible ? 'is-visible' : ''}`}>
-                    {/* 區塊標題 */}
-                    <div className="section-header">
-                        <h2 className="section-title">{t.title}</h2>
-                        <p className="section-subtitle">{t.subtitle}</p>
-                    </div>
+  return (
+    <section className="contact" id="contact">
+      {/* 觀察目標：滾動進入後觸發動畫 */}
+      <div className="container" ref={ref}>
+        <div className={`contact-content reveal-on-scroll ${isVisible ? 'is-visible' : ''}`}>
+          {/* 區塊標題 */}
+          <div className="section-header">
+            <h2 className="section-title">{t.title}</h2>
+            <p className="section-subtitle">{t.subtitle}</p>
+          </div>
 
-                    {/* 聯絡資訊卡片 Grid（Email & Phone） */}
-                    <div className="contact-info" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', marginBottom: '3rem' }}>
-                        
-                        {/* Email 卡片：整張卡片可點擊，觸發 mailto: */}
-                        <a href={`mailto:${t.email}`} className="antigravity-card contact-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>
-                            <div className="contact-icon" style={{ marginBottom: '1rem', color: 'var(--color-primary)' }}>
-                                <Mail size={40} />
-                            </div>
-                            <h4 style={{ marginBottom: '0.5rem', fontSize: '1.25rem', color: 'var(--color-text)' }}>Email</h4>
-                            <span style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem' }}>{t.email}</span>
-                        </a>
+          {/* 聯絡資訊卡片 Grid（Email & Phone） */}
+          <div
+            className="contact-info"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '2rem',
+              marginBottom: '3rem',
+            }}
+          >
+            {/* Email 卡片：整張卡片可點擊，觸發 mailto: */}
+            <a
+              href={`mailto:${t.email}`}
+              className="antigravity-card contact-card"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                textAlign: 'center',
+                textDecoration: 'none',
+                color: 'inherit',
+                cursor: 'pointer',
+              }}
+            >
+              <div
+                className="contact-icon"
+                style={{ marginBottom: '1rem', color: 'var(--color-primary)' }}
+              >
+                <Mail size={40} />
+              </div>
+              <h4
+                style={{ marginBottom: '0.5rem', fontSize: '1.25rem', color: 'var(--color-text)' }}
+              >
+                Email
+              </h4>
+              <span style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem' }}>
+                {t.email}
+              </span>
+            </a>
 
-                        {/* Phone 卡片：整張卡片可點擊，觸發 tel: */}
-                        <a href={`tel:${t.phone}`} className="antigravity-card contact-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>
-                            <div className="contact-icon" style={{ marginBottom: '1rem', color: 'var(--color-primary)' }}>
-                                <Phone size={40} />
-                            </div>
-                            {/* 電話標籤根據語言切換顯示 */}
-                            <h4 style={{ marginBottom: '0.5rem', fontSize: '1.25rem', color: 'var(--color-text)' }}>{language === 'zh' ? '電話' : 'Phone'}</h4>
-                            <span style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem' }}>{t.phone}</span>
-                        </a>
-                    </div>
+            {/* Phone 卡片：整張卡片可點擊，觸發 tel: */}
+            <a
+              href={`tel:${t.phone}`}
+              className="antigravity-card contact-card"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                textAlign: 'center',
+                textDecoration: 'none',
+                color: 'inherit',
+                cursor: 'pointer',
+              }}
+            >
+              <div
+                className="contact-icon"
+                style={{ marginBottom: '1rem', color: 'var(--color-primary)' }}
+              >
+                <Phone size={40} />
+              </div>
+              {/* 電話標籤根據語言切換顯示 */}
+              <h4
+                style={{ marginBottom: '0.5rem', fontSize: '1.25rem', color: 'var(--color-text)' }}
+              >
+                {language === 'zh' ? '電話' : 'Phone'}
+              </h4>
+              <span style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem' }}>
+                {t.phone}
+              </span>
+            </a>
+          </div>
 
-                    {/* 社群媒體連結（GitHub & LinkedIn）：圓形圖示按鈕 */}
-                    <div className="social-links" style={{ display: 'flex', justifyContent: 'center', gap: '2rem' }}>
-                        {/* GitHub 連結：修改 href 可更換個人頁面 URL */}
-                        <a href="https://github.com/HungTaWang" className="social-link" target="_blank" aria-label="GitHub">
-                            <Github size={32} />
-                        </a>
-                        {/* LinkedIn 連結：修改 href 可更換個人頁面 URL */}
-                        <a href="https://www.linkedin.com/in/hungtawang/" className="social-link" target="_blank" aria-label="LinkedIn">
-                            <Linkedin size={32} />
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+          {/* 社群媒體連結（GitHub & LinkedIn）：圓形圖示按鈕 */}
+          <div
+            className="social-links"
+            style={{ display: 'flex', justifyContent: 'center', gap: '2rem' }}
+          >
+            {/* GitHub 連結：修改 href 可更換個人頁面 URL */}
+            <a
+              href="https://github.com/HungTaWang"
+              className="social-link"
+              target="_blank"
+              aria-label="GitHub"
+            >
+              <Github size={32} />
+            </a>
+            {/* LinkedIn 連結：修改 href 可更換個人頁面 URL */}
+            <a
+              href="https://www.linkedin.com/in/hungtawang/"
+              className="social-link"
+              target="_blank"
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={32} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Contact;

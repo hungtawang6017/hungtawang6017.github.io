@@ -30,59 +30,59 @@
    整個網站會統一更新
    =================================== */
 :root {
-    /* Colors - Antigravity Theme (Dark/Neon) */
-    --color-primary: #8b5cf6;
-    /* Violet */
-    --color-primary-dark: #7c3aed;
-    --color-secondary: #06b6d4;
-    /* Cyan */
-    --color-accent: #f472b6;
-    /* Pink */
+  /* Colors - Antigravity Theme (Dark/Neon) */
+  --color-primary: #8b5cf6;
+  /* Violet */
+  --color-primary-dark: #7c3aed;
+  --color-secondary: #06b6d4;
+  /* Cyan */
+  --color-accent: #f472b6;
+  /* Pink */
 
-    /* Backgrounds */
-    --color-bg: #0f172a;
-    /* Slate 900 */
-    --color-bg-secondary: #1e293b;
-    /* Slate 800 */
-    --color-bg-glass: rgba(15, 23, 42, 0.85);
-    /* Dark Glass */
+  /* Backgrounds */
+  --color-bg: #0f172a;
+  /* Slate 900 */
+  --color-bg-secondary: #1e293b;
+  /* Slate 800 */
+  --color-bg-glass: rgba(15, 23, 42, 0.85);
+  /* Dark Glass */
 
-    /* Text */
-    --color-text: #f8fafc;
-    /* Slate 50 */
-    --color-text-secondary: #94a3b8;
-    /* Slate 400 */
-    --color-border: rgba(255, 255, 255, 0.1);
+  /* Text */
+  --color-text: #f8fafc;
+  /* Slate 50 */
+  --color-text-secondary: #94a3b8;
+  /* Slate 400 */
+  --color-border: rgba(255, 255, 255, 0.1);
 
-    /* Gradients */
-    --gradient-hero: var(--color-bg);
-    --gradient-primary: linear-gradient(135deg, #a78bfa 0%, #38bdf8 100%);
+  /* Gradients */
+  --gradient-hero: var(--color-bg);
+  --gradient-primary: linear-gradient(135deg, #a78bfa 0%, #38bdf8 100%);
 
-    /* Shadows */
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
 
-    /* Spacing */
-    --spacing-xs: 0.5rem;
-    --spacing-sm: 1rem;
-    --spacing-md: 2rem;
-    --spacing-lg: 3rem;
-    --spacing-xl: 5rem;
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3rem;
+  --spacing-xl: 5rem;
 
-    /* Typography */
-    --font-primary: 'Inter', system-ui, sans-serif;
-    --font-display: 'Outfit', system-ui, sans-serif;
+  /* Typography */
+  --font-primary: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
 
-    /* Borders */
-    --border-radius-sm: 8px;
-    --border-radius-md: 16px;
-    --border-radius-lg: 24px;
-    --border-radius-xl: 32px;
-    --radius-pill: 9999px;
+  /* Borders */
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  --border-radius-xl: 32px;
+  --radius-pill: 9999px;
 
-    /* Transitions */
-    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Transitions */
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ===================================
@@ -90,20 +90,20 @@
    當 <html data-theme="light"> 時套用
    由 ThemeContext.jsx 的 toggleTheme() 控制
    =================================== */
-[data-theme="light"] {
-    --color-bg: #ecf3fc;
-    --color-bg-secondary: #f8fafc;
-    --color-bg-glass: rgba(255, 255, 255, 0.9);
-    --color-text: #0f172a;
-    --color-text-secondary: #64748b;
-    --color-border: rgba(0, 0, 0, 0.1);
+[data-theme='light'] {
+  --color-bg: #ecf3fc;
+  --color-bg-secondary: #f8fafc;
+  --color-bg-glass: rgba(255, 255, 255, 0.9);
+  --color-text: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-border: rgba(0, 0, 0, 0.1);
 
-    --gradient-hero: var(--color-bg);
-    --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+  --gradient-hero: var(--color-bg);
+  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
 
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
 /* ===================================
@@ -112,28 +112,30 @@
    並設定 box-sizing 為 border-box（尺寸計算更直觀）
    =================================== */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    font-size: 16px;
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-    font-family: var(--font-primary);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    line-height: 1.6;
-    overflow-x: hidden;
-    transition: background-color var(--transition-normal), color var(--transition-normal);
+  font-family: var(--font-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal);
 }
 
 ::selection {
-    background-color: var(--color-accent);
-    color: white;
+  background-color: var(--color-accent);
+  color: white;
 }
 
 /* ===================================
@@ -147,50 +149,50 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: var(--spacing-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
 }
 
 h1 {
-    font-size: clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(2.5rem, 6vw, 5rem);
 }
 
 h2 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2rem, 5vw, 3.5rem);
 }
 
 h3 {
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 h4 {
-    font-size: 1.5rem;
+  font-size: 1.5rem;
 }
 
 h5 {
-    font-size: 1.25rem;
+  font-size: 1.25rem;
 }
 
 h6 {
-    font-size: 1rem;
+  font-size: 1rem;
 }
 
 p {
-    margin-bottom: var(--spacing-sm);
-    color: var(--color-text-secondary);
-    font-size: clamp(1rem, 2vw, 1.125rem);
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-secondary);
+  font-size: clamp(1rem, 2vw, 1.125rem);
 }
 
 a {
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: color var(--transition-fast);
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
 }
 
 a:hover {
-    color: var(--color-primary-dark);
+  color: var(--color-primary-dark);
 }
 
 /* ===================================
@@ -199,128 +201,128 @@ a:hover {
    .scrolled class 由 JS 在頁面捲動時動態加入（如有實作）
    =================================== */
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    background-color: var(--color-bg-glass);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
-    background-color: var(--color-bg); /* 將背景移至最外層 */
-    padding: 0;
-    transition: all var(--transition-normal);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: var(--color-bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  background-color: var(--color-bg); /* 將背景移至最外層 */
+  padding: 0;
+  transition: all var(--transition-normal);
 }
 
 .navbar.scrolled {
-    box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md);
 }
 
 .nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 var(--spacing-md);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .nav-logo {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 800;
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .nav-menu {
-    display: flex;
-    gap: var(--spacing-md);
-    list-style: none;
-    align-items: center;
+  display: flex;
+  gap: var(--spacing-md);
+  list-style: none;
+  align-items: center;
 }
 
 .nav-link {
-    color: var(--color-text);
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    border-radius: var(--border-radius-sm);
-    transition: all var(--transition-fast);
-    position: relative;
+  color: var(--color-text);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-fast);
+  position: relative;
 }
 
 .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background: var(--gradient-primary);
-    transition: width var(--transition-normal);
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transition: width var(--transition-normal);
 }
 
 .nav-link:hover::after,
 .nav-link.active::after {
-    width: 80%;
+  width: 80%;
 }
 
 .nav-link:hover {
-    color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 /* Theme Toggle Button */
 .theme-toggle {
-    background: transparent;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-md);
-    padding: 0.6rem 1rem;
-    cursor: pointer;
-    font-size: 1.3rem;
-    transition: all var(--transition-fast);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-text);
-    min-width: 44px;
-    min-height: 44px;
+  background: transparent;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-size: 1.3rem;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .theme-toggle:hover {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: var(--color-primary);
-    transform: scale(1.05);
-    box-shadow: var(--shadow-sm);
+  background: rgba(0, 0, 0, 0.05);
+  border-color: var(--color-primary);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
 }
 
-[data-theme="dark"] .theme-toggle {
-    color: var(--color-text);
+[data-theme='dark'] .theme-toggle {
+  color: var(--color-text);
 }
 
-[data-theme="dark"] .theme-toggle:hover {
-    border-color: var(--color-accent);
+[data-theme='dark'] .theme-toggle:hover {
+  border-color: var(--color-accent);
 }
 
 .lang-text {
-    font-weight: 600;
-    font-size: 0.9rem;
-    font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: var(--font-primary);
 }
 
 /* Mobile Menu Toggle */
 .mobile-menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    color: var(--color-text);
-    cursor: pointer;
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-text);
+  cursor: pointer;
 }
 
 /* ===================================
@@ -329,68 +331,74 @@ a:hover {
    ::before 偽元素可放置背景圖片（目前透明度 0.2）
    =================================== */
 .hero {
-    min-height: 100vh;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: var(--spacing-xl) var(--spacing-md);
-    position: relative;
-    background: var(--gradient-hero);
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  position: relative;
+  background: var(--gradient-hero);
 }
 
 .hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('hero-bg.jpg') center/cover no-repeat;
-    opacity: 0.2;
-    z-index: 0;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('hero-bg.jpg') center/cover no-repeat;
+  opacity: 0.2;
+  z-index: 0;
 }
 
 .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-    animation: fadeInUp 1s ease-out;
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  animation: fadeInUp 1s ease-out;
 }
 
 .hero h1 {
-    color: white;
-    margin-bottom: var(--spacing-md);
-    font-weight: 900;
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  color: white;
+  margin-bottom: var(--spacing-md);
+  font-weight: 900;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .hero-subtitle {
-    font-size: clamp(1.25rem, 3vw, 2rem);
-    color: rgba(255, 255, 255, 0.95);
-    margin-bottom: var(--spacing-lg);
-    font-weight: 300;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: var(--spacing-lg);
+  font-weight: 300;
 }
 
 .hero-description {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: clamp(1rem, 2vw, 1.25rem);
-    max-width: 700px;
-    margin: 0 auto var(--spacing-lg);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-lg);
 }
 
 /* 姓名漸層文字特效（Hero 區塊專用）
    使用藍色系漸層，覆蓋預設文字顏色
    注意：此區塊使用 !important，會覆蓋下方 Utility Classes 的 .text-gradient */
 .text-gradient {
-    color: #4357d3 !important;
-    background: linear-gradient(135deg, #394bc3 0%, #2a6edc 30%, #4c93e9 60%, #5ea1ee 100%) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    background-clip: text !important;
-    font-weight: 900 !important;
-    display: inline-block !important;
+  color: #4357d3 !important;
+  background: linear-gradient(
+    135deg,
+    #394bc3 0%,
+    #2a6edc 30%,
+    #4c93e9 60%,
+    #5ea1ee 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 900 !important;
+  display: inline-block !important;
 }
 
 /* ... existing code ... */
@@ -402,218 +410,218 @@ a:hover {
    亮/暗模式下均有對應覆蓋樣式
    =================================== */
 .cta-buttons {
-    display: flex;
-    gap: var(--spacing-sm);
-    justify-content: center;
-    flex-wrap: wrap;
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .btn {
-    padding: 1rem 2.5rem;
-    border-radius: var(--border-radius-lg);
-    font-weight: 600;
-    font-size: 1.125rem;
-    cursor: pointer;
-    transition: all var(--transition-normal);
-    border: none;
-    font-family: var(--font-primary);
-    text-transform: none;
-    display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: var(--border-radius-lg);
+  font-weight: 600;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: none;
+  font-family: var(--font-primary);
+  text-transform: none;
+  display: inline-block;
 }
 
 .btn-primary {
-    background: white;
-    color: var(--color-primary);
-    box-shadow: var(--shadow-lg);
+  background: white;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-lg);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-xl);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.25);
-    border-color: rgba(255, 255, 255, 0.8);
-    transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
 }
 
 /* Light Mode Button Visibility Update */
-[data-theme="light"] .btn-secondary {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    background: rgba(139, 92, 246, 0.05);
+[data-theme='light'] .btn-secondary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(139, 92, 246, 0.05);
 }
 
-[data-theme="light"] .btn-secondary:hover {
-    background: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
+[data-theme='light'] .btn-secondary:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
 }
 
-[data-theme="dark"] .btn-secondary {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    background: rgba(139, 92, 246, 0.05);
+[data-theme='dark'] .btn-secondary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(139, 92, 246, 0.05);
 }
 
-[data-theme="dark"] .btn-secondary:hover {
-    background: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
+[data-theme='dark'] .btn-secondary:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
 }
 
 /* ===================================
    Section Styles
    =================================== */
 section {
-    min-height: auto;
-    padding: clamp(3rem, 8vh, 5rem) var(--spacing-md);
-    display: flex;
-    align-items: center;
-    /* Center horizontally */
-    justify-content: center;
-    /* Center vertically in the available space */
-    box-sizing: border-box;
-    position: relative;
-    scroll-margin-top: 60px; /* 配合 Navbar 高度縮小偏移量，讓標題更靠上 */
-    /* Align perfectly with viewport top */
+  min-height: auto;
+  padding: clamp(3rem, 8vh, 5rem) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  /* Center horizontally */
+  justify-content: center;
+  /* Center vertically in the available space */
+  box-sizing: border-box;
+  position: relative;
+  scroll-margin-top: 60px; /* 配合 Navbar 高度縮小偏移量，讓標題更靠上 */
+  /* Align perfectly with viewport top */
 }
 
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    /* Removed -5vh to prevent overlapping navbar */
-    width: 100%;
-    max-height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Removed -5vh to prevent overlapping navbar */
+  width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
 }
 
 /* Social Links - 聯絡我下方的圓形按鈕 */
 .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 3rem !important; /* 增加按鈕之間的間距，強制覆蓋行內樣式 */
+  display: flex;
+  justify-content: center;
+  gap: 3rem !important; /* 增加按鈕之間的間距，強制覆蓋行內樣式 */
 }
 
 .social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: 1px solid var(--color-border);
-    background: transparent;
-    color: var(--color-text-secondary);
-    transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  transition: all 0.3s ease;
 }
 
 .social-link:hover {
-    background: var(--gradient-primary);
-    border-color: transparent;
-    color: white;
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
 }
 
 .section-header {
-    text-align: center;
-    margin-bottom: var(--spacing-md);
-    flex-shrink: 0;
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  flex-shrink: 0;
 }
 
 .section-title {
-    margin-bottom: var(--spacing-xs);
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  margin-bottom: var(--spacing-xs);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .section-subtitle {
-    font-size: 1.125rem;
-    color: var(--color-text-secondary);
-    max-width: 700px;
-    margin: 0 auto;
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  max-width: 700px;
+  margin: 0 auto;
 }
 
 /* ===================================
    About Section
    =================================== */
 .about {
-    background-color: var(--color-bg);
+  background-color: var(--color-bg);
 }
 
 .about .container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .about-content {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: var(--spacing-lg);
-    align-items: center;
-    max-width: 100%;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--spacing-lg);
+  align-items: center;
+  max-width: 100%;
 }
 
 .about-image {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .about-image img {
-    width: 100%;
-    height: 100%;
-    /* Ensure full height */
-    object-fit: cover;
-    /* Prevent distortion and cover gaps */
-    /* Border radius matches container, though overflow hidden handles it */
-    border-radius: var(--border-radius-xl);
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    /* Smooth easing */
+  width: 100%;
+  height: 100%;
+  /* Ensure full height */
+  object-fit: cover;
+  /* Prevent distortion and cover gaps */
+  /* Border radius matches container, though overflow hidden handles it */
+  border-radius: var(--border-radius-xl);
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Smooth easing */
 }
 
 .about-image img:hover {
-    transform: scale(1.1);
-    /* Zoom only, no movement to prevent gaps */
-    /* Shadow is handled by the container */
+  transform: scale(1.1);
+  /* Zoom only, no movement to prevent gaps */
+  /* Shadow is handled by the container */
 }
 
 .about-text {
-    max-width: 100%;
-    min-width: 0;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .about-text h2 {
-    margin-bottom: var(--spacing-sm);
-    word-wrap: break-word;
+  margin-bottom: var(--spacing-sm);
+  word-wrap: break-word;
 }
 
 .about-text h3 {
-    margin-bottom: var(--spacing-md);
-    word-wrap: break-word;
+  margin-bottom: var(--spacing-md);
+  word-wrap: break-word;
 }
 
 .about-text p {
-    margin-bottom: var(--spacing-sm);
-    line-height: 1.8;
-    word-wrap: break-word;
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.8;
+  word-wrap: break-word;
 }
 
 /* ===================================
@@ -621,53 +629,53 @@ section {
    =================================== */
 .skills-grid,
 .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--spacing-sm);
-    margin-top: var(--spacing-sm);
-    flex-shrink: 1;
-    overflow: visible;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+  flex-shrink: 1;
+  overflow: visible;
 }
 
 .skill-card {
-    background: var(--color-bg-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-md);
-    padding: var(--spacing-sm);
-    transition: all var(--transition-normal);
-    position: relative;
-    overflow: hidden;
-    min-height: 140px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .skill-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--gradient-primary);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--transition-normal);
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-normal);
 }
 
 .skill-card:hover::before {
-    transform: scaleX(1);
+  transform: scaleX(1);
 }
 
 .skill-card:hover {
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: var(--shadow-md);
-    background-color: rgba(139, 92, 246, 0.1);
-    /* Subtle primary tint */
-    border-color: var(--color-primary);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-md);
+  background-color: rgba(139, 92, 246, 0.1);
+  /* Subtle primary tint */
+  border-color: var(--color-primary);
 }
 
 /* ===================================
@@ -680,33 +688,35 @@ section {
    =================================== */
 /* .fade-in → 可搭配 CSS animation 使用 */
 .fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
-    opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+  opacity: 0;
 }
 
 .reveal-on-scroll {
-    opacity: 0;
-    transform: translateY(30px);
-    /* 修正：分開 transition 屬性，避免全域 'all' 導致 hover 反應遲鈍 */
-    transition: opacity 1s cubic-bezier(0.5, 0, 0, 1), transform 1s cubic-bezier(0.5, 0, 0, 1);
-    will-change: opacity, transform;
+  opacity: 0;
+  transform: translateY(30px);
+  /* 修正：分開 transition 屬性，避免全域 'all' 導致 hover 反應遲鈍 */
+  transition:
+    opacity 1s cubic-bezier(0.5, 0, 0, 1),
+    transform 1s cubic-bezier(0.5, 0, 0, 1);
+  will-change: opacity, transform;
 }
 
 .reveal-on-scroll.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Component Placeholders (Will be specific in JSX) */
@@ -719,40 +729,42 @@ section {
    使用此 class 的元件：SkillCard、ProjectCard、ContactCard
    =================================== */
 .antigravity-card {
-    background: var(--bg-secondary);
-    border-radius: var(--radius-xl);
-    padding: 2.5rem;
-    border: 1px solid var(--border-color);
-    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
-    position: relative;
-    /* Needed for ::before */
-    overflow: hidden;
-    /* Ensure line stays inside */
+  background: var(--bg-secondary);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  border: 1px solid var(--border-color);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease;
+  position: relative;
+  /* Needed for ::before */
+  overflow: hidden;
+  /* Ensure line stays inside */
 }
 
 .antigravity-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--gradient-primary);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--transition-normal);
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-normal);
 }
 
 .antigravity-card:hover::before {
-    transform: scaleX(1);
+  transform: scaleX(1);
 }
 
 .antigravity-card:hover {
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: var(--shadow-xl);
-    background-color: rgba(139, 92, 246, 0.1);
-    /* Antigravity purple tint */
-    border-color: var(--color-primary);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+  background-color: rgba(139, 92, 246, 0.1);
+  /* Antigravity purple tint */
+  border-color: var(--color-primary);
 }
 
 /* ===================================
@@ -760,15 +772,15 @@ section {
    螢幕寬度 ≤ 900px：兩欄 Grid 改為單欄，文字置中
    =================================== */
 @media (max-width: 900px) {
-    .about-content {
-        grid-template-columns: 1fr !important;
-        text-align: center;
-    }
+  .about-content {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
 
-    .about-text h2,
-    .about-text h3 {
-        text-align: center;
-    }
+  .about-text h2,
+  .about-text h3 {
+    text-align: center;
+  }
 }
 
 /* ===================================
@@ -777,75 +789,75 @@ section {
    使導覽列呈現全寬毛玻璃橫條而非浮動膠囊型
    =================================== */
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 0;
-    /* Remove padding to stretch full width */
-    z-index: 1000;
-    pointer-events: auto;
-    /* Allow interaction */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 0;
+  /* Remove padding to stretch full width */
+  z-index: 1000;
+  pointer-events: auto;
+  /* Allow interaction */
 }
 
 /* ... existing code ... */
 
 .nav-container.glass-pill {
-    pointer-events: auto;
-    max-width: 100% !important;
-    margin: 0;
-    background: transparent !important; /* 內層改為透明 */
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    padding: 1rem 2rem;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  pointer-events: auto;
+  max-width: 100% !important;
+  margin: 0;
+  background: transparent !important; /* 內層改為透明 */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 1rem 2rem;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 [data-theme='dark'] .nav-container.glass-pill {
-    background: transparent !important;
+  background: transparent !important;
 }
 
 .nav-menu {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
 }
 
 .nav-actions {
-    display: flex;
-    gap: 0.5rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--border-color);
+  display: flex;
+  gap: 0.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border-color);
 }
 
 .nav-link {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .nav-link:hover {
-    color: var(--accent-color);
+  color: var(--accent-color);
 }
 
 .nav-logo {
-    font-weight: 700;
-    font-size: 1.25rem;
+  font-weight: 700;
+  font-size: 1.25rem;
 }
 
 .mobile-menu-toggle {
-    display: none;
-    /* Hidden by default on desktop */
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--text-primary);
+  display: none;
+  /* Hidden by default on desktop */
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
 }
 
 /* ===================================
@@ -855,75 +867,75 @@ section {
    - .nav-menu.active：選單展開狀態（由 Navbar.jsx 的 isMenuOpen state 控制）
    =================================== */
 @media (max-width: 768px) {
-    .navbar {
-        padding: 1rem;
-    }
+  .navbar {
+    padding: 1rem;
+  }
 
-    /* Responsive Spacing utility */
-    section {
-        padding: 4rem 0;
-    }
+  /* Responsive Spacing utility */
+  section {
+    padding: 4rem 0;
+  }
 
-    .nav-container.glass-pill {
-        padding: 0.75rem 1.5rem;
-    }
+  .nav-container.glass-pill {
+    padding: 0.75rem 1.5rem;
+  }
 
-    .mobile-menu-toggle {
-        display: block;
-    }
+  .mobile-menu-toggle {
+    display: block;
+  }
 
-    .nav-menu {
-        position: absolute;
-        top: calc(100% + 10px);
-        left: 1rem;
-        right: 1rem;
-        background: var(--color-bg);
-        /* Use glass background */
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-radius: var(--border-radius-lg);
-        padding: 2rem;
-        flex-direction: column;
-        align-items: center;
-        border: 1px solid var(--color-border);
-        box-shadow: var(--shadow-lg);
-        z-index: 1001;
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(-10px);
-        transition: all 0.3s ease;
-    }
+  .nav-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 1rem;
+    right: 1rem;
+    background: var(--color-bg);
+    /* Use glass background */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    z-index: 1001;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
 
-    .nav-menu.active {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
+  .nav-menu.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
 
-    .nav-actions {
-        border-left: none;
-        padding-left: 0;
-        margin-top: 1rem;
-    }
+  .nav-actions {
+    border-left: none;
+    padding-left: 0;
+    margin-top: 1rem;
+  }
 
-    .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-    }
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
 
-    .btn {
-        width: 100%;
-        max-width: 300px;
-    }
+  .btn {
+    width: 100%;
+    max-width: 300px;
+  }
 
-    .hero {
-        padding: var(--spacing-xl) var(--spacing-sm);
-    }
+  .hero {
+    padding: var(--spacing-xl) var(--spacing-sm);
+  }
 
-    .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
 
 /* ===================================
@@ -931,99 +943,99 @@ section {
    縮小 spacing 變數、調整 Hero 高度與按鈕排列
    =================================== */
 @media (max-width: 480px) {
-    :root {
-        --spacing-md: 1.5rem;
-        --spacing-lg: 2.5rem;
-        --spacing-xl: 3rem;
-    }
+  :root {
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2.5rem;
+    --spacing-xl: 3rem;
+  }
 
-    section {
-        min-height: auto;
-        padding: 4rem var(--spacing-sm);
-    }
+  section {
+    min-height: auto;
+    padding: 4rem var(--spacing-sm);
+  }
 
-    .hero {
-        min-height: auto;
-        /* Let content dictate height */
-        padding-top: 100px;
-        /* Standard navbar clearance */
-        padding-bottom: 3rem;
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
+  .hero {
+    min-height: auto;
+    /* Let content dictate height */
+    padding-top: 100px;
+    /* Standard navbar clearance */
+    padding-bottom: 3rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 
-    .hero-content {
-        padding: 0;
-        width: 100%;
-    }
+  .hero-content {
+    padding: 0;
+    width: 100%;
+  }
 
-    .hero-subtitle {
-        font-size: 1.25rem;
-        /* Slightly smaller for mobile fit */
-        line-height: 1.6;
-        margin-bottom: 2rem;
-    }
+  .hero-subtitle {
+    font-size: 1.25rem;
+    /* Slightly smaller for mobile fit */
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
 
-    .hero-description {
-        font-size: 1rem;
-        line-height: 1.8;
-        /* More breathing room for text */
-        padding: 0 0.5rem;
-        margin-bottom: 2.5rem;
-    }
+  .hero-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    /* More breathing room for text */
+    padding: 0 0.5rem;
+    margin-bottom: 2.5rem;
+  }
 
-    /* Ensure buttons have space */
-    .cta-buttons {
-        gap: 1rem;
-        width: 100%;
-        padding: 0 1rem;
-    }
+  /* Ensure buttons have space */
+  .cta-buttons {
+    gap: 1rem;
+    width: 100%;
+    padding: 0 1rem;
+  }
 
-    .nav-container {
-        padding: 0 var(--spacing-sm);
-    }
+  .nav-container {
+    padding: 0 var(--spacing-sm);
+  }
 
-    /* About Section - Mobile */
-    .about-content {
-        gap: var(--spacing-sm);
-    }
+  /* About Section - Mobile */
+  .about-content {
+    gap: var(--spacing-sm);
+  }
 
-    .about-image {
-        max-width: 300px;
-    }
+  .about-image {
+    max-width: 300px;
+  }
 
-    .about-image img {
-        width: 100%;
-    }
+  .about-image img {
+    width: 100%;
+  }
 
-    .about-text {
-        text-align: left;
-    }
+  .about-text {
+    text-align: left;
+  }
 
-    .about-text h2 {
-        font-size: 2rem;
-    }
+  .about-text h2 {
+    font-size: 2rem;
+  }
 
-    .about-text h3 {
-        font-size: 1.35rem;
-    }
+  .about-text h3 {
+    font-size: 1.35rem;
+  }
 
-    .about-text p {
-        font-size: 1rem;
-    }
+  .about-text p {
+    font-size: 1rem;
+  }
 
-    .skills-grid,
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .contact-info {
-        grid-template-columns: 1fr;
-    }
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===================================
@@ -1032,15 +1044,15 @@ section {
    .glass-effect  → 毛玻璃效果（可複用於任何元素）
    =================================== */
 .text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .glass-effect {
-    background: var(--color-bg-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--color-border);
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
 }

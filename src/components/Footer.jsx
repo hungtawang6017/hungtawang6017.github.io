@@ -15,20 +15,20 @@ import { content } from '../data/content';
 import { Heart } from 'lucide-react';
 
 const Footer = () => {
-    // 取得語言狀態以選擇對應版權文字
-    const { language } = useLanguage();
-    const t = content[language].footer;
+  // 取得語言狀態以選擇對應版權文字
+  const { language } = useLanguage();
+  const t = content[language].footer;
 
-    return (
-        <footer>
-            <div className="container">
-                <div className="footer-content">
-                    {/* 版權聲明（字體大小單位有空格：'0.8 rem' → 若要修正請改為 '0.8rem'） */}
-                    <p style={{ fontSize: '1rem', color: 'var(--color-text-secondary)' }}>{t.copyright}</p>
-                </div>
-            </div>
-        </footer>
-    );
+  return (
+    <footer>
+      <div className="container">
+        <div className="footer-content">
+          {/* 版權聲明（字體大小單位有空格：'0.8 rem' → 若要修正請改為 '0.8rem'） */}
+          <p style={{ fontSize: '1rem', color: 'var(--color-text-secondary)' }}>{t.copyright}</p>
+        </div>
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;

@@ -18,17 +18,17 @@ import Experience from './Experience';
 import Contact from './Contact';
 
 const Home = () => {
-    return (
-        // 單頁式容器，垂直包含所有區塊
-        <div className="home-page">
-            <Hero />      {/* 英雄主視覺區塊 */}
-            <About />     {/* 關於我 */}
-            <Skills />    {/* 專業技能 */}
-            <Projects />  {/* 專案經歷 */}
-            <Experience /> {/* 工作經歷 */}
-            <Contact />   {/* 聯絡方式 */}
-        </div>
-    );
+  return (
+    // 單頁式容器，垂直包含所有區塊
+    <div className="home-page">
+      <Hero /> {/* 英雄主視覺區塊 */}
+      <About /> {/* 關於我 */}
+      <Skills /> {/* 專業技能 */}
+      <Projects /> {/* 專案經歷 */}
+      <Experience /> {/* 工作經歷 */}
+      <Contact /> {/* 聯絡方式 */}
+    </div>
+  );
 };
 
 export default Home;
