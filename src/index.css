@@ -282,6 +282,20 @@ html[data-buttons='pill'] .btn--secondary:hover {
 }
 
 /* About + Experience editorial balance */
+/* Prevent CJK headings from balancing mid-word; keep highlighted terms unbroken */
+html[lang^='zh'] h1,
+html[lang^='zh'] h2,
+html[lang^='zh'] h3,
+html[lang^='zh'] h4,
+html[lang^='zh'] .card__title {
+  text-wrap: pretty;
+}
+
+.nw,
+.about-statement strong {
+  white-space: nowrap;
+}
+
 .about-statement {
   max-width: 58ch;
   font-size: var(--t-lead);
@@ -546,6 +560,20 @@ html[data-theme='dark'] .skills-stage {
 }
 
 @media (max-width: 639px) {
+  /* Prevent CJK headings from balancing mid-word; keep highlighted terms unbroken */
+  html[lang^='zh'] h1,
+  html[lang^='zh'] h2,
+  html[lang^='zh'] h3,
+  html[lang^='zh'] h4,
+  html[lang^='zh'] .card__title {
+    text-wrap: pretty;
+  }
+
+  .nw,
+  .about-statement strong {
+    white-space: nowrap;
+  }
+
   .about-statement {
     font-size: 18px;
     line-height: 1.55;

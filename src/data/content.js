@@ -30,7 +30,7 @@ export const content = {
       text1:
         '我是王泓達，大學於國立成功大學取得會計學系與工業與資訊管理學系雙學位，隨後於國立臺灣大學工業工程學研究所完成碩士學位（獲獎學金並取得 STEM 領域 EMI 認證助教資格）。財會與工管的雙重訓練，讓我在著手建模前先看清成本結構、資源限制與商業邏輯。',
       text2:
-        '我的研究與實作專注於「作業研究 (OR) × 資料分析 × AI 應用」：碩士期間運用 C#、動態規劃與深度學習模擬航空業顧客行為，建立考量參考價格效應的動態訂價模型，獲 2025 IC-MIOR 傑出論文獎；並透過 AI CUP 全國銅牌（Private 0.835080）、中華郵政大數據雙獎與研華生成式 AI 黑客松，累積從資料管線到雲端系統的完整實作經驗。',
+        '我的研究與實作專注於「作業研究 (OR) × 資料分析 × AI 應用」：碩士期間運用 C#、動態規劃與深度學習模擬航空業顧客行為，建立考量參考價格效應的動態訂價模型，獲 2025 ORSTW 研討會傑出論文獎；並透過 AI CUP 全國銅牌（Private 0.835080）、中華郵政大數據雙獎與研華生成式 AI 黑客松，累積從資料管線到雲端系統的完整實作經驗。',
       text3:
         '以作業研究建立決策框架，透過資料分析與 AI 提取洞察並落地實作，再由財會思維把關每項方案的實務效益。',
     },
@@ -80,7 +80,7 @@ export const content = {
       items: [
         {
           title: '動態訂價策略與顧客行為模擬 @ NTU',
-          desc: '獲 2025 IC-MIOR 國際研討會傑出論文獎。以 C#、動態規劃與深度學習模擬航空業顧客行為，建立納入參考價格效應與異質價格敏感度的動態訂價模型。',
+          desc: '獲 2025 ORSTW 研討會傑出論文獎。以 C#、動態規劃與深度學習模擬航空業顧客行為，建立納入參考價格效應與異質價格敏感度的動態訂價模型。',
           tags: ['C#', 'Dynamic Programming', 'Deep Learning'],
           image: '/images/project_dp.jpg',
           linkText: '閱讀詳細筆記',
@@ -132,7 +132,7 @@ export const content = {
     // --- 聯絡資訊 ---
     contact: {
       title: '聯絡與交流',
-      subtitle: '對作業研究、資料分析或 AI 實作有興趣嗎？歡迎來信交流想法。',
+      subtitle: '歡迎對作業研究、資料分析或 AI 實作有興趣的夥伴來信交流。',
       email: 'hungta.wang0118@gmail.com',
       phone: '+886 939 815 932',
     },
@@ -185,7 +185,7 @@ export const content = {
       text1:
         "I'm Hung-Ta Wang, holding a double bachelor's degree in Accountancy (B.B.A.) and Industrial & Information Management (B.M.S.) from NCKU, and an M.S. in Industrial Engineering from NTU (scholarship recipient and certified STEM EMI teaching assistant). That combination keeps me anchored on cost structure and operational constraints before modeling.",
       text2:
-        "My work centers on pairing OR optimization with data analytics and AI implementation: at NTU, I modeled airline customer heterogeneity and reference-price dynamics with C#, dynamic programming, and deep learning (IC-MIOR 2025 Distinguished Paper Award). Across competitions—including AI CUP Bronze (0.835080), Chunghwa Post Dual Awards, and Advantech's GenAI Hackathon—I have built end-to-end systems from SQL pipelines to AWS cloud deployment.",
+        "My work centers on pairing OR optimization with data analytics and AI implementation: at NTU, I modeled airline customer heterogeneity and reference-price dynamics with C#, dynamic programming, and deep learning (ORSTW 2025 Distinguished Paper Award). Across competitions—including AI CUP Bronze (0.835080), Chunghwa Post Dual Awards, and Advantech's GenAI Hackathon—I have built end-to-end systems from SQL pipelines to AWS cloud deployment.",
       text3:
         'I structure decisions with operations research, extract patterns through data analytics and AI, and evaluate outcomes with financial rigor.',
     },
@@ -235,7 +235,7 @@ export const content = {
       items: [
         {
           title: 'Dynamic Pricing Strategy @ NTU',
-          desc: 'IC-MIOR 2025 Distinguished Paper Award. Built a dynamic pricing model with C#, dynamic programming, and deep learning simulating airline customer heterogeneity and reference-price effects.',
+          desc: 'ORSTW 2025 Distinguished Paper Award. Built a dynamic pricing model with C#, dynamic programming, and deep learning simulating airline customer heterogeneity and reference-price effects.',
           tags: ['C#', 'Dynamic Programming', 'Deep Learning'],
           image: '/images/project_dp.jpg',
           linkText: 'Read project note',

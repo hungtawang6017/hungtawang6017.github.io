@@ -45,7 +45,7 @@ const Projects = () => {
         <div className="group">
           <div className="section-head">
             <h2 id="projects-h">
-              {t.title}. <span className="muted">{t.subtitle}</span>
+              {t.title} <span className="muted">{t.subtitle}</span>
             </h2>
           </div>
           <div className="grid grid--top">

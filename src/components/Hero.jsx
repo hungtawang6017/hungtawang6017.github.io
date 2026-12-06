@@ -72,14 +72,26 @@ const Hero = () => {
                 : 'NTU Industrial Engineering M.S. · NCKU Double Degree'}
             </p>
             <h1 id="hero-h">
-              {language === 'zh'
-                ? '以作業研究與 AI，將數據化為實務決策'
-                : 'Where Operations Research meets Data & AI.'}
+              {language === 'zh' ? (
+                <>
+                  以作業研究與 AI，
+                  <br />
+                  將數據化為實務決策
+                </>
+              ) : (
+                'Where Operations Research meets Data & AI.'
+              )}
             </h1>
             <p className="hero__lead">
-              {language === 'zh'
-                ? `我是${t.name}，臺大工業工程研究所碩士。結合作業研究最佳化、資料分析與 AI 系統實作，並以財會訓練的成本視角，打造能解決真實問題的模型與應用。`
-                : `I'm ${t.name}, an Industrial Engineering M.S. from NTU. I pair operations research and data analytics with applied AI—grounded in an accounting perspective on cost and real-world impact.`}
+              {language === 'zh' ? (
+                <>
+                  我是{t.name}，臺大工業工程研究所碩士。結合作業研究
+                  <span className="nw">最佳化</span>
+                  、資料分析與 AI 系統實作，並以財會訓練的成本視角，打造能解決真實問題的模型與應用。
+                </>
+              ) : (
+                `I'm ${t.name}, an Industrial Engineering M.S. from NTU. I pair operations research and data analytics with applied AI—grounded in an accounting perspective on cost and real-world impact.`
+              )}
             </p>
             <div className="btn-row">
               <a href="#projects" className="btn btn--primary">
@@ -107,7 +119,7 @@ const Hero = () => {
             />
             <div className="ly-float">
               <div className="ly-float__row">
-                <span className="ly-live">2025 IC-MIOR</span>
+                <span className="ly-live">2025 ORSTW</span>
                 <span>{language === 'zh' ? '學術研究' : 'NTU IIE'}</span>
               </div>
               <div className="ly-float__title">

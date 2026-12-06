@@ -12,7 +12,7 @@ const Skills = () => {
       <div className="wrap">
         <div className="section-head">
           <h2 id="skills-h">
-            {t.title}. <span className="muted">{t.subtitle}</span>
+            {t.title} <span className="muted">{t.subtitle}</span>
           </h2>
         </div>
 
