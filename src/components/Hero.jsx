@@ -73,8 +73,8 @@ const Hero = () => {
             </p>
             <h1 id="hero-h">
               {language === 'zh'
-                ? 'Operations Research & AI 作品集'
-                : 'Operations Research & AI Portfolio'}
+                ? '用最佳化與 AI，解鎖聰明的商業決策'
+                : 'Optimization & AI, built for real decisions.'}
             </h1>
             <p className="hero__lead">
               {language === 'zh'
@@ -83,14 +83,14 @@ const Hero = () => {
             </p>
             <div className="btn-row">
               <a href="#projects" className="btn btn--primary">
-                {language === 'zh' ? '查看精選專案' : 'Explore projects'}
+                {language === 'zh' ? '看看我做了什麼' : 'See what I built'}
                 <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
                   <path className="m-arrow__stem" d="M1 6h8" />
                   <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                 </svg>
               </a>
               <a href="#about" className="btn btn--secondary">
-                {language === 'zh' ? '關於我與經歷' : 'About & experience'}
+                {language === 'zh' ? '先認識我' : 'Meet me first'}
               </a>
             </div>
           </div>

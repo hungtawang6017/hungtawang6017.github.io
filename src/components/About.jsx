@@ -12,7 +12,7 @@ const About = () => {
       <div className="wrap">
         <div className="section-head">
           <h2 id="about-h">
-            {t.title}. <span className="muted">{t.subtitle}</span>
+            {t.title} <span className="muted">{t.subtitle}</span>
           </h2>
           <p className="about-statement">
             {language === 'zh' ? (

@@ -7,9 +7,9 @@ export const content = {
     // --- 導覽列 ---
     nav: {
       home: '首頁',
-      about: '關於我',
-      skills: '專業技能',
-      projects: '專案經歷',
+      about: '認識我',
+      skills: '工具箱',
+      projects: '實戰作品',
       contact: '聯絡方式',
     },
 
@@ -25,8 +25,8 @@ export const content = {
 
     // --- 關於我 ---
     about: {
-      title: '關於我',
-      subtitle: '結合作業研究、機器學習與財會思維的應屆碩士畢業生',
+      title: '認識我吧！',
+      subtitle: '會算成本的工程師，也是懂程式的財會人',
       text1:
         '我是王泓達，剛取得國立臺灣大學工業工程學研究所碩士學位，大學於成功大學雙主修會計學系與工業與資訊管理學系。跨領域的背景讓我在面對問題時，習慣先釐清成本結構、資源限制與商業目標，再用最佳化與資料科學方法把想法做成能落地的系統。',
       text2:
@@ -37,8 +37,8 @@ export const content = {
 
     // --- 技能卡片列表 ---
     skills: {
-      title: '專業技能',
-      subtitle: '從數學建模、雲端資料管線到財務分析的實戰工具鏈',
+      title: '我的工具箱',
+      subtitle: '從數學建模、雲端資料管線到財務分析，我都玩得轉',
       items: [
         {
           title: '程式設計與最佳化',
@@ -75,11 +75,11 @@ export const content = {
 
     // --- 專案經歷 ---
     projects: {
-      title: '專案經歷',
-      subtitle: '研究論文、全國競賽與系統實作',
+      title: '實戰與作品',
+      subtitle: '從論文研究、黑客松到全國大數據競賽，一路打怪升級的成果',
       items: [
         {
-          title: '考量市場區隔與參考價格之動態訂價策略 @ NTU',
+          title: '動態訂價 × 顧客行為模擬 @ NTU',
           desc: '獲 2025 IC-MIOR 傑出論文獎。針對時效性商品有限銷售期內的定價難題，建立同時納入異質價格敏感度、參考價格效應與寡占競爭的馬可夫動態訂價模型。',
           tags: ['馬可夫決策過程', '深度學習'],
           image: '/images/project_dp.jpg',
@@ -87,7 +87,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2026/02/23/Dynamic_Pricing_Strategy_NTU',
         },
         {
-          title: 'AI CUP 2025 春季賽－桌球智慧球拍精準分析',
+          title: '讓 AI 讀懂桌球揮拍：AI CUP 全國銅牌',
           desc: '於 633 支隊伍中獲得全國銅牌獎（第 3 名）。將球拍感測波形透過傅立葉轉換轉為頻譜圖，結合 LightGBM 與 CNN 混合架構提升多維指標預測準確度。',
           tags: ['深度學習', '影像辨識'],
           image: '/images/project_aicup.jpg',
@@ -95,7 +95,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2025/07/17/AI_CUP_2025_Spring',
         },
         {
-          title: '雲湧智生｜臺灣生成式 AI 應用黑客松',
+          title: '智慧照護 Agent：AWS 生成式 AI 黑客松',
           desc: '以 Linux 串接研華工業攝影機擷取表情與動作，經 AWS Kinesis 串流至 S3，再透過 AWS Bedrock 與 Lambda 建置自動生成照護回覆的 Agent 工作流。',
           tags: ['AWS Bedrock', 'AWS Kinesis', 'AWS Lambda', 'Linux Shell Script'],
           image: '/images/project_advantech.jpg',
@@ -103,7 +103,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2025/04/27/Generative_AI_Applications_Hackathon',
         },
         {
-          title: 'AI 郵局 智創新局－2024 郵政大數據競賽',
+          title: '幫 i 郵箱找黃金站點：7.5 倍收益最佳化',
           desc: '獲最佳創意獎與數據應用創新獎。基於 AWS 建構 ARIMA 預測 i 郵箱寄收件量，並結合赫夫模型與非線性規劃最佳化設點配置，模型預估效益提升 7.5 倍。',
           tags: ['Amazon S3', 'QuickSight', 'SageMaker'],
           image: '/images/project_post.jpg',
@@ -111,7 +111,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2024/11/29/Chunghwa_Post_Co_Ltd_Big_Data_Competition',
         },
         {
-          title: '利用 AHP 結合 LINE Bot 推薦投資組合 @ NCKU',
+          title: '會推播投資建議的 LINE Bot @ NCKU',
           desc: '整理 TEJ 財經資料存入 PostgreSQL，運用主成分分析 (PCA) 與層級分析法 (AHP) 篩選指標並預測個股漲跌（準確率 59%），再透過 LINE Bot 即時推播。',
           tags: ['SQL', 'AHP', 'TEJ', 'LINE Bot'],
           image: '/images/project_tej.jpg',
@@ -119,7 +119,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2024/01/20/Investment_Portfolio_Recommendation_NCKU',
         },
         {
-          title: '成功盃個案競賽',
+          title: 'AKB48 海外拓點策略：成功盃冠軍',
           desc: '獲成大管理學院主辦競賽冠軍。為日本 AKB48 海外拓點設計選址評估與落地策略，並完成完整成本預算編列、損益分析與行銷資源配置。',
           tags: ['個案分析', '財務分析', '成本會計'],
           image: '/images/project_agent.jpg',
@@ -131,8 +131,8 @@ export const content = {
 
     // --- 聯絡資訊 ---
     contact: {
-      title: '聯絡我',
-      subtitle: '目前積極尋找作業研究、資料科學與 AI 相關正職機會，歡迎來信交流！',
+      title: '聊聊嗎？',
+      subtitle: '剛從臺大工工所畢業，正在尋找 OR、資料科學與 AI 團隊機會，歡迎隨時來信！',
       email: 'hungta.wang0118@gmail.com',
       phone: '+886 939 815 932',
     },
@@ -180,8 +180,8 @@ export const content = {
 
     // --- About Me ---
     about: {
-      title: 'About',
-      subtitle: 'Recent NTU M.S. graduate blending OR, ML, and accounting rigor',
+      title: 'Nice to meet you.',
+      subtitle: 'An engineer who reads balance sheets—and an accountant who ships ML',
       text1:
         "I'm Hung-Ta Wang, a recent M.S. graduate in Industrial Engineering from National Taiwan University, following a double B.S. in Accounting and Industrial & Information Management at NCKU. That mix taught me to look past model metrics alone—clarifying cost structure, operational constraints, and ROI before building optimization or ML pipelines.",
       text2:
@@ -192,8 +192,8 @@ export const content = {
 
     // --- Skills Cards ---
     skills: {
-      title: 'Skills',
-      subtitle: 'Tools I use across optimization, machine learning, cloud pipelines, and finance',
+      title: 'My Toolkit',
+      subtitle: 'From math models and cloud pipelines to financial statements',
       items: [
         {
           title: 'Programming & Optimization',
@@ -230,11 +230,11 @@ export const content = {
 
     // --- Project Experience ---
     projects: {
-      title: 'Projects',
-      subtitle: 'Graduate research, national competitions, and end-to-end builds',
+      title: "What I've Built",
+      subtitle: 'From award-winning OR research to hackathons and national competitions',
       items: [
         {
-          title: 'Dynamic Pricing with Reference-Price & Segment Sensitivity @ NTU',
+          title: 'Smart Dynamic Pricing @ NTU',
           desc: 'IC-MIOR 2025 Distinguished Paper Award. Formulated an MDP-based dynamic pricing model for perishable products under oligopolistic competition and heterogeneous price sensitivity.',
           tags: ['Markov Decision Process', 'Deep Learning'],
           image: '/images/project_dp.jpg',
@@ -242,7 +242,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2025/01/20/Dynamic_Pricing_Strategy_NTU',
         },
         {
-          title: 'AI CUP 2025 Spring — Smart Table Tennis Racket Analytics',
+          title: 'Teaching AI to Read Table Tennis (AI CUP Bronze)',
           desc: 'National Bronze Medal (3rd out of 633 teams, Ministry of Education). Transformed sensor waveforms into FFT spectrograms and trained a LightGBM + CNN hybrid ensemble.',
           tags: ['Deep Learning', 'Signal Processing'],
           image: '/images/project_aicup.jpg',
@@ -250,7 +250,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2025/04/10/AI_CUP_2025_Spring',
         },
         {
-          title: 'Generative AI Applications Hackathon — Care Agent Workflow',
+          title: 'Automated Care Agent on AWS Bedrock',
           desc: 'Captured patient expressions on Linux using Advantech cameras, streamed via AWS Kinesis to S3, and built an automated Bedrock + Lambda agent workflow for care responses.',
           tags: ['AWS Bedrock', 'AWS Kinesis', 'AWS Lambda', 'Linux Shell'],
           image: '/images/project_advantech.jpg',
@@ -258,7 +258,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2025/04/20/Generative_AI_Applications_Hackathon',
         },
         {
-          title: '2024 Chunghwa Post Big Data Competition — iBox Site Optimization',
+          title: '7.5x Lift for Chunghwa Post iBox Placement',
           desc: 'Best Creativity & Data Innovation Awards. Forecasted iBox demand with ARIMA on AWS and optimized locker placement via the Huff model and NLP, projecting a 7.5x revenue lift.',
           tags: ['Amazon S3', 'QuickSight', 'SageMaker'],
           image: '/images/project_post.jpg',
@@ -266,7 +266,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2024/11/29/Chunghwa_Post_Co_Ltd_Big_Data_Competition',
         },
         {
-          title: 'AHP & PCA Portfolio Recommendation LINE Bot @ NCKU',
+          title: 'Quant Stock Picker + LINE Bot @ NCKU',
           desc: 'Ingested TEJ market data into PostgreSQL, applied PCA and Analytic Hierarchy Process (AHP) for stock direction prediction (59% accuracy), and served alerts via LINE Bot.',
           tags: ['SQL', 'AHP', 'TEJ', 'LINE Bot'],
           image: '/images/project_tej.jpg',
@@ -274,7 +274,7 @@ export const content = {
           url: 'https://hungtawang.github.io/2023/11/20/Investment_Portfolio_Recommendation_NCKU',
         },
         {
-          title: 'NCKU Case Study Competition — Overseas Expansion Strategy',
+          title: 'AKB48 Overseas Expansion (Case Champion)',
           desc: '1st Place (NCKU College of Management). Designed overseas site selection, localization roadmap, cost budgeting, and break-even financial planning for AKB48 expansion.',
           tags: ['Case Study', 'Financial Analysis', 'Cost Accounting'],
           image: '/images/project_agent.jpg',
@@ -286,8 +286,8 @@ export const content = {
 
     // --- Contact Information ---
     contact: {
-      title: 'Contact',
-      subtitle: 'Open to full-time roles in Operations Research, Data Science, and Applied AI.',
+      title: "Let's talk!",
+      subtitle: 'Recent NTU M.S. grad open to OR, Data Science, and Applied AI roles.',
       email: 'hungta.wang0118@gmail.com',
       phone: '+886 939 815 932',
     },

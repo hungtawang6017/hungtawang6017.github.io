@@ -17,7 +17,7 @@ const Footer = () => {
             <div className="span-6">
               <div className="section-head">
                 <h2 id="close-h">
-                  {c.title}. <span className="muted">{c.subtitle}</span>
+                  {c.title} <span className="muted">{c.subtitle}</span>
                 </h2>
               </div>
               <a className="btn btn--primary" href={`mailto:${c.email}`}>
