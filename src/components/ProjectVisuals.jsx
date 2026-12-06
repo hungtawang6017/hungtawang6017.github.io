@@ -34,18 +34,23 @@ export const DomainDiagram = () => {
     let cancelled = false;
     let instance = null;
 
-    const diagramUrl = '/assets/diagrams/diagram.js';
-    import(/* @vite-ignore */ diagramUrl)
-      .then((mod) => {
-        if (cancelled) return;
-        instance = mod.mount(el, SKILLS_HUB_SPEC, { iconBase: '/assets/icons/' });
-      })
-      .catch(() => {
-        // Fallback already handled via accessible aria-label.
-      });
+    const mountHub = () => {
+      if (cancelled || !window.TPDiagram?.mount) return false;
+      instance = window.TPDiagram.mount(el, SKILLS_HUB_SPEC, { iconBase: '/assets/icons/' });
+      return true;
+    };
+
+    const onReady = () => {
+      mountHub();
+    };
+
+    if (!mountHub()) {
+      window.addEventListener('tp-kit-ready', onReady, { once: true });
+    }
 
     return () => {
       cancelled = true;
+      window.removeEventListener('tp-kit-ready', onReady);
       if (instance && typeof instance.destroy === 'function') {
         instance.destroy();
       }

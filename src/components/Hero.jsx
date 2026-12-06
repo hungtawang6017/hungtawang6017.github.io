@@ -18,24 +18,31 @@ const Hero = () => {
     let cancelled = false;
     let instance = null;
 
-    delete frameEl.__momentP;
-    frameEl.removeAttribute('data-moment-mounted');
+    const mountSpotlight = () => {
+      if (cancelled || !window.TPMoments?.mount) return false;
+      delete frameEl.__momentP;
+      frameEl.removeAttribute('data-moment-mounted');
+      window.TPMoments.mount(frameEl)
+        .then((res) => {
+          if (!cancelled && res && typeof res.destroy === 'function') {
+            instance = res;
+          }
+        })
+        .catch(() => {});
+      return true;
+    };
 
-    const momentsUrl = '/assets/moments/moments.js';
-    import(/* @vite-ignore */ momentsUrl)
-      .then((mod) => {
-        if (cancelled) return null;
-        return mod.mount(frameEl);
-      })
-      .then((res) => {
-        if (!cancelled && res && typeof res.destroy === 'function') {
-          instance = res;
-        }
-      })
-      .catch(() => {});
+    const onReady = () => {
+      mountSpotlight();
+    };
+
+    if (!mountSpotlight()) {
+      window.addEventListener('tp-kit-ready', onReady, { once: true });
+    }
 
     return () => {
       cancelled = true;
+      window.removeEventListener('tp-kit-ready', onReady);
       if (instance && typeof instance.destroy === 'function') {
         instance.destroy();
       }
