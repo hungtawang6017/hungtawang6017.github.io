@@ -1,91 +1,127 @@
-// ============================================================
-// About.jsx — 關於我區塊元件
-//
-// 功能：
-//   - 左側顯示個人照片（從 assets/profile.jpg 匯入）
-//   - 右側顯示標題、副標題與三段自介文字
-//   - 使用 useIntersectionObserver 實現進場滾動動畫
-//
-// 版面配置：
-//   使用 CSS Grid 兩欄式排版（1fr : 1.5fr），
-//   RWD 響應式設計請參考 index.css 中 .about-content 的 media query
-//
-// 圖片替換：
-//   修改 src/assets/profile.jpg 即可替換個人照片
-// ============================================================
-
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { content } from '../data/content';
-import useIntersectionObserver from '../hooks/useIntersectionObserver';
-import profile from '../assets/profile.jpg';
 
 const About = () => {
-  // 取得語言狀態以選擇對應文字
   const { language } = useLanguage();
   const t = content[language].about;
+  const exp = content[language].experience;
+  const sectionRef = useRef(null);
 
-  // 進場動畫 Hook：ref 綁在 container，isVisible 控制 class
-  const [ref, isVisible] = useIntersectionObserver({ triggerOnce: true, threshold: 0.1 });
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    let cancelled = false;
+    let instance = null;
+
+    delete el.__momentP;
+    el.removeAttribute('data-moment-mounted');
+    el.classList.remove('mo-wh');
+
+    const momentsUrl = '/assets/moments/moments.js';
+    import(/* @vite-ignore */ momentsUrl)
+      .then((mod) => {
+        if (cancelled) return null;
+        return mod.mount(el);
+      })
+      .then((res) => {
+        if (!cancelled && res && typeof res.destroy === 'function') {
+          instance = res;
+        }
+      })
+      .catch(() => {
+        el.classList.add('mo-safe');
+      });
+
+    return () => {
+      cancelled = true;
+      if (instance) instance.destroy();
+    };
+  }, [language]);
 
   return (
-    <section className="about" id="about">
-      {/* 觀察目標：滾動進入可視區域後觸發動畫 */}
-      <div className="container" ref={ref}>
-        {/* 兩欄 Grid：左側照片 / 右側文字；動畫 class 控制淡入 */}
-        <div
-          className={`about-content reveal-on-scroll ${isVisible ? 'is-visible' : ''}`}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1.5fr',
-            gap: '4rem',
-            alignItems: 'center',
-          }}
-        >
-          {/* 左側：個人照片 */}
-          <div
-            className="about-image"
-            style={{
-              borderRadius: 'var(--radius-xl)',
-              overflow: 'hidden',
-              boxShadow: 'var(--shadow-lg)',
-              margin: '0 auto',
-            }}
-          >
-            {/* Placeholder for now, user can replace image path */}
-            <img
-              src={profile}
-              alt="Profile"
-              id="profile-image"
-              style={{ width: '100%', display: 'block' }}
-            />
+    <section
+      ref={sectionRef}
+      className="section"
+      id="about"
+      data-moment="word-highlight"
+      aria-labelledby="about-h"
+    >
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="about-h">
+            {t.title}. <span className="muted">{t.subtitle}</span>
+          </h2>
+        </div>
+
+        <div className="about-statement" key={language}>
+          {language === 'zh' ? (
+            <p className="mo-wh__text">
+              堅實的 <strong>數學與邏輯</strong> 是解決問題的核心素養， <strong>程式</strong>{' '}
+              是執行的媒介，而管理意涵則是 <strong>凝聚團隊</strong> 創造商業價值的橋樑。
+            </p>
+          ) : (
+            <p className="mo-wh__text">
+              Solid <strong>mathematics</strong> and <strong>logic</strong> anchor the work;{' '}
+              <strong>code</strong> executes it, and <strong>management</strong> insight turns
+              models into business advantage.
+            </p>
+          )}
+        </div>
+
+        <div className="grid about-split">
+          <div className="about-bio span-5">
+            <p>{t.text1}</p>
+            <p>{t.text2}</p>
           </div>
 
-          {/* 右側：文字內容 */}
-          <div className="about-text">
-            {/* 區塊主標題 */}
-            <h2
-              className="text-gradient"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBottom: '1rem' }}
-            >
-              {t.title}
-            </h2>
-            {/* 副標題（帶有強調色） */}
-            <h3 style={{ fontSize: '1.5rem', color: 'var(--accent-color)', marginBottom: '2rem' }}>
-              {t.subtitle}
-            </h3>
-            {/* 三段自介段落 */}
-            <p
-              style={{ marginBottom: '1.5rem', fontSize: '1.1rem', color: 'var(--text-secondary)' }}
-            >
-              {t.text1}
+          <div className="about-resume span-6 start-7" id="experience">
+            <p className="t-label about-resume__label">
+              {language === 'zh' ? '學歷與實習經歷' : 'Education & Experience'}
             </p>
-            <p
-              style={{ marginBottom: '1.5rem', fontSize: '1.1rem', color: 'var(--text-secondary)' }}
-            >
-              {t.text2}
-            </p>
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)' }}>{t.text3}</p>
+            <ul className="rows">
+              <li>
+                <div>
+                  <span className="rows__name">
+                    {language === 'zh' ? '國立臺灣大學' : 'National Taiwan University'}
+                    <small>
+                      {language === 'zh'
+                        ? '工業工程學研究所 碩士生'
+                        : 'M.S., Institute of Industrial Engineering'}
+                    </small>
+                  </span>
+                </div>
+                <span className="rows__value">{language === 'zh' ? '在學中' : 'Present'}</span>
+              </li>
+              <li>
+                <div>
+                  <span className="rows__name">
+                    {language === 'zh' ? '國立成功大學' : 'National Cheng Kung University'}
+                    <small>
+                      {language === 'zh'
+                        ? '會計學系、工業與資訊管理學系 雙學位'
+                        : 'Double B.S. in Accounting & IIM'}
+                    </small>
+                  </span>
+                </div>
+                <span className="rows__value">{language === 'zh' ? '雙主修' : 'Double B.S.'}</span>
+              </li>
+              {exp.items.map((item, idx) => (
+                <li key={idx}>
+                  <div>
+                    <span className="rows__name">
+                      {item.company}
+                      <small>
+                        {item.position} &middot; {item.location}
+                      </small>
+                    </span>
+                    <p className="about-resume__desc">{item.desc}</p>
+                  </div>
+                  <span className="rows__value">{item.duration}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

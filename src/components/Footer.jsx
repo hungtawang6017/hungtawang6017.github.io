@@ -1,30 +1,151 @@
-// ============================================================
-// Footer.jsx — 頁尾版權元件
-//
-// 功能：
-//   - 顯示版權聲明文字（從 content.js footer.copyright 取得）
-//   - 文字根據當前語言自動切換（中/英）
-//
-// 修改版權文字：
-//   修改 src/data/content.js 中 footer.copyright 的值
-// ============================================================
-
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { content } from '../data/content';
-import { Heart } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 
 const Footer = () => {
-  // 取得語言狀態以選擇對應版權文字
   const { language } = useLanguage();
-  const t = content[language].footer;
+  const c = content[language].contact;
+  const f = content[language].footer;
+  const nav = content[language].nav;
 
   return (
-    <footer>
-      <div className="container">
-        <div className="footer-content">
-          {/* 版權聲明（字體大小單位有空格：'0.8 rem' → 若要修正請改為 '0.8rem'） */}
-          <p style={{ fontSize: '1rem', color: 'var(--color-text-secondary)' }}>{t.copyright}</p>
+    <footer className="footer closing ground-surface" id="contact" aria-labelledby="close-h">
+      <div className="wrap">
+        <div className="closing__cta close--type">
+          <div className="grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <h2 id="close-h">
+                  {c.title}. <span className="muted">{c.subtitle}</span>
+                </h2>
+              </div>
+              <a className="btn btn--primary" href={`mailto:${c.email}`}>
+                {language === 'zh' ? '寫信聯絡我' : 'Send an email'}
+                <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                  <path className="m-arrow__stem" d="M1 6h8" />
+                  <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+                </svg>
+              </a>
+            </div>
+
+            <div className="span-6 start-7">
+              <ul className="rows">
+                <li>
+                  <span className="rows__name">Email</span>
+                  <span className="rows__value">
+                    <a className="link" href={`mailto:${c.email}`}>
+                      {c.email}
+                    </a>
+                  </span>
+                </li>
+                <li>
+                  <span className="rows__name">
+                    {language === 'zh' ? '技術部落格' : 'Technical Blog'}
+                  </span>
+                  <span className="rows__value">
+                    <a
+                      className="link"
+                      href="https://hungtawang.github.io/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      hungtawang.github.io
+                    </a>
+                  </span>
+                </li>
+                <li>
+                  <span className="rows__name">
+                    {language === 'zh' ? '研究領域' : 'Focus Areas'}
+                  </span>
+                  <span className="rows__value muted">
+                    {language === 'zh' ? '作業研究 · 動態訂價 · AI' : 'OR · Dynamic Pricing · AI'}
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="closing__links">
+          <div className="grid">
+            <div className="span-6 stack-5">
+              <a className="nav__logo" href="#top">
+                <span className="mark" data-mark="stack" aria-hidden="true" />
+                Hung-Ta Wang
+              </a>
+              <p className="footer__lede">
+                {language === 'zh'
+                  ? '工業工程與財務會計跨領域研究 · 臺灣'
+                  : 'Industrial Engineering & Accounting · Taiwan'}
+              </p>
+            </div>
+
+            <div className="span-3 start-7 footer__col">
+              <h3>{language === 'zh' ? '頁面導覽' : 'Sections'}</h3>
+              <ul>
+                <li>
+                  <a href="#about">{nav.about}</a>
+                </li>
+                <li>
+                  <a href="#skills">{nav.skills}</a>
+                </li>
+                <li>
+                  <a href="#projects">{nav.projects}</a>
+                </li>
+                <li>
+                  <a href="#experience">{language === 'zh' ? '工作經歷' : 'Experience'}</a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="span-3 footer__col">
+              <h3>{language === 'zh' ? '外部連結' : 'Links'}</h3>
+              <ul>
+                <li>
+                  <a href="https://github.com/HungTaWang" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/hungtawang/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href="https://hungtawang.github.io/" target="_blank" rel="noopener noreferrer">
+                    {content[language].hero.viewProjects}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="footer__legal">
+            <span>{f.copyright}</span>
+            <div className="socials">
+              <a
+                href="https://github.com/HungTaWang"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <Github size={16} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/hungtawang/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={16} />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
