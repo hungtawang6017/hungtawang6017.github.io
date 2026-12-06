@@ -77,7 +77,7 @@ const Footer = () => {
               <p className="footer__lede">
                 {language === 'zh'
                   ? '臺大工工所碩士 · 成大會計與工資管雙學位'
-                  : 'NTU IE M.S. Graduate · NCKU Accounting & IIM'}
+                  : 'NTU IE M.S. · NCKU Accountancy & IIM Double Degree'}
               </p>
             </div>
 

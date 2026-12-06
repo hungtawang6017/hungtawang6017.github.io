@@ -68,29 +68,29 @@ const Hero = () => {
             <p className="hero__kicker">
               <span className="dot" aria-hidden="true" />
               {language === 'zh'
-                ? '臺大工工所碩士畢業 · 成大會計與工資管雙學位'
-                : 'NTU Industrial Engineering M.S. · NCKU Double B.S.'}
+                ? '臺大工工所碩士 · 成大會計與工資管雙學位'
+                : 'NTU Industrial Engineering M.S. · NCKU Double Degree'}
             </p>
             <h1 id="hero-h">
               {language === 'zh'
-                ? '用最佳化與 AI，解鎖聰明的商業決策'
-                : 'Optimization & AI, built for real decisions.'}
+                ? '以作業研究與 AI，將數據化為實務決策'
+                : 'Where Operations Research meets Data & AI.'}
             </h1>
             <p className="hero__lead">
               {language === 'zh'
-                ? `我是${t.name}，剛從臺大工工所畢業。結合財會成本敏感度與最佳化、機器學習技術，打造能落地的商業決策系統。`
-                : `I'm ${t.name}, a recent NTU Industrial Engineering M.S. graduate combining accounting rigor with optimization and ML to build practical decision systems.`}
+                ? `我是${t.name}，臺大工業工程研究所碩士。結合作業研究最佳化、資料分析與 AI 系統實作，並以財會訓練的成本視角，打造能解決真實問題的模型與應用。`
+                : `I'm ${t.name}, an Industrial Engineering M.S. from NTU. I pair operations research and data analytics with applied AI—grounded in an accounting perspective on cost and real-world impact.`}
             </p>
             <div className="btn-row">
               <a href="#projects" className="btn btn--primary">
-                {language === 'zh' ? '看看我做了什麼' : 'See what I built'}
+                {language === 'zh' ? '探索專案實作' : 'Explore projects'}
                 <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
                   <path className="m-arrow__stem" d="M1 6h8" />
                   <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                 </svg>
               </a>
               <a href="#about" className="btn btn--secondary">
-                {language === 'zh' ? '先認識我' : 'Meet me first'}
+                {language === 'zh' ? '認識背景與經歷' : 'About & background'}
               </a>
             </div>
           </div>

@@ -7,17 +7,17 @@ export const content = {
     // --- 導覽列 ---
     nav: {
       home: '首頁',
-      about: '認識我',
-      skills: '工具箱',
-      projects: '實戰作品',
+      about: '關於我',
+      skills: '技能專長',
+      projects: '專案實作',
       contact: '聯絡方式',
     },
 
     // --- 英雄區塊（首頁主視覺） ---
     hero: {
-      greeting: '嗨，我是 ',
+      greeting: '你好，我是',
       name: '王泓達',
-      subtitle: '國立臺灣大學工業工程學研究所 碩士畢業',
+      subtitle: '國立臺灣大學工業工程學研究所 碩士',
       description: '國立成功大學會計學系、工業與資訊管理學系雙學位學士',
       viewProjects: '技術筆記',
       contactMe: '與我聯繫',
@@ -25,49 +25,49 @@ export const content = {
 
     // --- 關於我 ---
     about: {
-      title: '認識我吧！',
-      subtitle: '會算成本的工程師，也是懂程式的財會人',
+      title: '關於我',
+      subtitle: '從數學最佳化到 AI 實作的跨領域實踐者',
       text1:
-        '我是王泓達，剛取得國立臺灣大學工業工程學研究所碩士學位，大學於成功大學雙主修會計學系與工業與資訊管理學系。跨領域的背景讓我在面對問題時，習慣先釐清成本結構、資源限制與商業目標，再用最佳化與資料科學方法把想法做成能落地的系統。',
+        '我是王泓達，大學於國立成功大學取得會計學系與工業與資訊管理學系雙學位，隨後於國立臺灣大學工業工程學研究所完成碩士學位（獲獎學金並取得 STEM 領域 EMI 認證助教資格）。財會與工管的雙重訓練，讓我在著手建模前先看清成本結構、資源限制與商業邏輯。',
       text2:
-        '碩士期間聚焦於動態訂價與作業研究，針對時效性商品建立考量顧客異質性與參考價格效應的決策模型，並獲 2025 IC-MIOR 國際研討會傑出論文獎；同時透過 AI CUP、AWS 生成式 AI 黑客松與中華郵政大數據競賽，累積從資料處理、模型開發到雲端串流的實作經驗。',
+        '我的研究與實作專注於「作業研究 (OR) × 資料分析 × AI 應用」：碩士期間運用 C#、動態規劃與深度學習模擬航空業顧客行為，建立考量參考價格效應的動態訂價模型，獲 2025 IC-MIOR 傑出論文獎；並透過 AI CUP 全國銅牌（Private 0.835080）、中華郵政大數據雙獎與研華生成式 AI 黑客松，累積從資料管線到雲端系統的完整實作經驗。',
       text3:
-        '我習慣用數學與邏輯拆解問題，以程式實作驗證假設，並從管理與財會角度評估方案的實際效益。期待能將這套結合量化分析與工程落地的能力，帶入作業研究、資料科學或 AI 相關團隊。',
+        '以作業研究建立決策框架，透過資料分析與 AI 提取洞察並落地實作，再由財會思維把關每項方案的實務效益。',
     },
 
     // --- 技能卡片列表 ---
     skills: {
-      title: '我的工具箱',
-      subtitle: '從數學建模、雲端資料管線到財務分析，我都玩得轉',
+      title: '技能專長',
+      subtitle: '作業研究最佳化、資料科學與工程開發工具鏈',
       items: [
         {
           title: '程式設計與最佳化',
-          desc: 'Python, C++, C#, Gurobi, Qt Development, Linux Shell Script',
+          desc: 'Python, C++, C#, Gurobi, Qt Development, Linux Shell Scripts',
           icon: 'code',
         },
         {
-          title: '數據科學與統計',
-          desc: 'SQL, PostgreSQL, R, SPSS, TEJ, Oracle Crystal Ball',
+          title: '數據分析與資料庫',
+          desc: 'SQL, PostgreSQL, Microsoft Access, R, SPSS, TEJ, Oracle Crystal Ball',
           icon: 'chart-bar',
         },
         {
           title: '網頁與系統開發',
-          desc: 'React, JavaScript, HTML, CSS, Jekyll, Bootstrap',
+          desc: 'React, JavaScript, HTML, CSS, jQuery, Bootstrap, Jekyll',
           icon: 'laptop-code',
         },
         {
-          title: '研究與演算法領域',
-          desc: '深度學習, 馬可夫決策過程 (MDP), 收益管理, 動態訂價, 顧客行為模擬',
+          title: 'OR 與 AI 研究方法',
+          desc: '統計深度學習, 動態規劃 (DP), 模擬分析, 時間序列預測, 製造數據科學',
           icon: 'brain',
         },
         {
-          title: '財務與會計背景',
-          desc: '財務會計, 成本會計, 審計學, 財報分析, 工程經濟, 衍生性金融商品',
+          title: '財務與會計訓練',
+          desc: '財務會計, 成本會計, 審計學, 稅法, 固定收益證券與衍生性金融商品',
           icon: 'briefcase',
         },
         {
           title: '語言能力',
-          desc: '中文 (母語), 英語 (TOEIC 880), 日語 (JLPT N3), 德語 (入門), 韓語 (入門)',
+          desc: '中文 (母語), 英語 (TOEIC 880 / EMI 助教), 日語 (JLPT N3), 德語 (入門), 韓語 (入門)',
           icon: 'language',
         },
       ],
@@ -75,53 +75,53 @@ export const content = {
 
     // --- 專案經歷 ---
     projects: {
-      title: '實戰與作品',
-      subtitle: '從論文研究、黑客松到全國大數據競賽，一路打怪升級的成果',
+      title: '專案實作',
+      subtitle: '結合 OR 模型、數據分析與 AI 系統的研究與競賽成果',
       items: [
         {
-          title: '動態訂價 × 顧客行為模擬 @ NTU',
-          desc: '獲 2025 IC-MIOR 傑出論文獎。針對時效性商品有限銷售期內的定價難題，建立同時納入異質價格敏感度、參考價格效應與寡占競爭的馬可夫動態訂價模型。',
-          tags: ['馬可夫決策過程', '深度學習'],
+          title: '動態訂價策略與顧客行為模擬 @ NTU',
+          desc: '獲 2025 IC-MIOR 國際研討會傑出論文獎。以 C#、動態規劃與深度學習模擬航空業顧客行為，建立納入參考價格效應與異質價格敏感度的動態訂價模型。',
+          tags: ['C#', 'Dynamic Programming', 'Deep Learning'],
           image: '/images/project_dp.jpg',
           linkText: '閱讀詳細筆記',
           url: 'https://hungtawang.github.io/2026/02/23/Dynamic_Pricing_Strategy_NTU',
         },
         {
-          title: '讓 AI 讀懂桌球揮拍：AI CUP 全國銅牌',
-          desc: '於 633 支隊伍中獲得全國銅牌獎（第 3 名）。將球拍感測波形透過傅立葉轉換轉為頻譜圖，結合 LightGBM 與 CNN 混合架構提升多維指標預測準確度。',
-          tags: ['深度學習', '影像辨識'],
+          title: 'AI CUP 2025 桌球智慧球拍分析（全國銅牌）',
+          desc: '獲教育部 AI CUP 全國銅牌（Private 0.835080，榜首 0.840163）。將不平衡表格與感測波型轉為頻譜圖，結合 LightGBM 與 CNN 處理二元及多元分類任務。',
+          tags: ['LightGBM + CNN', 'Deep Learning'],
           image: '/images/project_aicup.jpg',
           linkText: '閱讀詳細筆記',
           url: 'https://hungtawang.github.io/2025/07/17/AI_CUP_2025_Spring',
         },
         {
-          title: '智慧照護 Agent：AWS 生成式 AI 黑客松',
-          desc: '以 Linux 串接研華工業攝影機擷取表情與動作，經 AWS Kinesis 串流至 S3，再透過 AWS Bedrock 與 Lambda 建置自動生成照護回覆的 Agent 工作流。',
-          tags: ['AWS Bedrock', 'AWS Kinesis', 'AWS Lambda', 'Linux Shell Script'],
+          title: '智慧照護 Agent Workflow — 生成式 AI 黑客松',
+          desc: '於研華黑客松以 Linux 串接工業攝影機捕捉病患表情，經 AWS Kinesis 與 S3 串流儲存，再由 AWS Bedrock 與 Lambda 打造自動生成照護回覆的 Agent 工作流。',
+          tags: ['AWS Bedrock', 'Kinesis & S3', 'Linux'],
           image: '/images/project_advantech.jpg',
           linkText: '閱讀詳細筆記',
           url: 'https://hungtawang.github.io/2025/04/27/Generative_AI_Applications_Hackathon',
         },
         {
-          title: '幫 i 郵箱找黃金站點：7.5 倍收益最佳化',
-          desc: '獲最佳創意獎與數據應用創新獎。基於 AWS 建構 ARIMA 預測 i 郵箱寄收件量，並結合赫夫模型與非線性規劃最佳化設點配置，模型預估效益提升 7.5 倍。',
-          tags: ['Amazon S3', 'QuickSight', 'SageMaker'],
+          title: '郵政大數據 i 郵箱選址最佳化 — 雙獎肯定',
+          desc: '獲中華郵政最佳創意獎與叡揚資訊特別獎。於 AWS 建構 ARIMA 預測需求並結合非線性規劃降低缺貨風險，模型預估新設站點月寄件量提升 7.5 倍。',
+          tags: ['ARIMA + NLP', 'AWS', 'Optimization'],
           image: '/images/project_post.jpg',
           linkText: '閱讀詳細筆記',
           url: 'https://hungtawang.github.io/2024/11/29/Chunghwa_Post_Co_Ltd_Big_Data_Competition',
         },
         {
-          title: '會推播投資建議的 LINE Bot @ NCKU',
-          desc: '整理 TEJ 財經資料存入 PostgreSQL，運用主成分分析 (PCA) 與層級分析法 (AHP) 篩選指標並預測個股漲跌（準確率 59%），再透過 LINE Bot 即時推播。',
-          tags: ['SQL', 'AHP', 'TEJ', 'LINE Bot'],
+          title: 'AHP × PCA 投資組合分析與 LINE Bot @ NCKU',
+          desc: '從 TEJ 資料庫擷取市場數據存入 PostgreSQL，整合 PCA 降維、AHP 層級分析與統計模型預測實務資料（準確率 59%），並串接 LINE Bot 推播結果。',
+          tags: ['PostgreSQL', 'PCA & AHP', 'LINE Bot'],
           image: '/images/project_tej.jpg',
           linkText: '閱讀詳細筆記',
           url: 'https://hungtawang.github.io/2024/01/20/Investment_Portfolio_Recommendation_NCKU',
         },
         {
-          title: 'AKB48 海外拓點策略：成功盃冠軍',
-          desc: '獲成大管理學院主辦競賽冠軍。為日本 AKB48 海外拓點設計選址評估與落地策略，並完成完整成本預算編列、損益分析與行銷資源配置。',
-          tags: ['個案分析', '財務分析', '成本會計'],
+          title: 'AKB48 海外市場進入與成本規劃 — 成功盃金牌',
+          desc: '獲成大管理學院成功盃金牌。為日本 AKB48 規劃海外市場進入策略與在地行銷方案，並完成詳盡的成本預算估計與財務可行性規劃。',
+          tags: ['市場策略', '成本預算', 'Case Study'],
           image: '/images/project_agent.jpg',
           linkText: '閱讀詳細筆記',
           url: 'https://hungtawang.github.io/2021/10/02/NCKU_Business_Competition',
@@ -131,8 +131,8 @@ export const content = {
 
     // --- 聯絡資訊 ---
     contact: {
-      title: '聊聊嗎？',
-      subtitle: '剛從臺大工工所畢業，正在尋找 OR、資料科學與 AI 團隊機會，歡迎隨時來信！',
+      title: '聯絡與交流',
+      subtitle: '對作業研究、資料分析或 AI 實作有興趣嗎？歡迎來信交流想法。',
       email: 'hungta.wang0118@gmail.com',
       phone: '+886 939 815 932',
     },
@@ -147,7 +147,7 @@ export const content = {
           position: '審計實習生 (Auditor Intern)',
           duration: '2022年6月 - 2022年7月',
           location: '高雄，台灣',
-          desc: '外派至綠能與營造企業執行實地查核，負責會計傳票測試、內部控制抽查與稅務核對，協助驗證財務報表揭露正確性。',
+          desc: '外派至綠能與營造企業現場查核，執行發票憑證抽核、會計傳票測試、內部控制與稅務抽查，並核對跨期財務報表差異。',
         },
       ],
     },
@@ -172,57 +172,57 @@ export const content = {
     hero: {
       greeting: "Hi, I'm ",
       name: 'Hung-Ta Wang',
-      subtitle: 'M.S. Graduate in Industrial Engineering @ NTU',
-      description: 'Double B.S. in Accounting & Industrial and Information Management @ NCKU',
+      subtitle: 'M.S., Institute of Industrial Engineering @ NTU',
+      description: 'B.B.A. Accountancy & B.M.S. IIM Double Degree @ NCKU',
       viewProjects: 'Tech Notes',
       contactMe: 'Get in Touch',
     },
 
     // --- About Me ---
     about: {
-      title: 'Nice to meet you.',
-      subtitle: 'An engineer who reads balance sheets—and an accountant who ships ML',
+      title: 'About Me',
+      subtitle: 'Bridging operations research, data analytics, and applied AI',
       text1:
-        "I'm Hung-Ta Wang, a recent M.S. graduate in Industrial Engineering from National Taiwan University, following a double B.S. in Accounting and Industrial & Information Management at NCKU. That mix taught me to look past model metrics alone—clarifying cost structure, operational constraints, and ROI before building optimization or ML pipelines.",
+        "I'm Hung-Ta Wang, holding a double bachelor's degree in Accountancy (B.B.A.) and Industrial & Information Management (B.M.S.) from NCKU, and an M.S. in Industrial Engineering from NTU (scholarship recipient and certified STEM EMI teaching assistant). That combination keeps me anchored on cost structure and operational constraints before modeling.",
       text2:
-        'My graduate research focused on dynamic pricing for perishable goods with reference-price effects and customer heterogeneity, earning the Distinguished Paper Award at IC-MIOR 2025. Alongside research, placing 3rd of 633 teams in AI CUP and shipping AWS GenAI and Chunghwa Post competition builds gave me hands-on experience from data engineering to cloud deployment.',
+        "My work centers on pairing OR optimization with data analytics and AI implementation: at NTU, I modeled airline customer heterogeneity and reference-price dynamics with C#, dynamic programming, and deep learning (IC-MIOR 2025 Distinguished Paper Award). Across competitions—including AI CUP Bronze (0.835080), Chunghwa Post Dual Awards, and Advantech's GenAI Hackathon—I have built end-to-end systems from SQL pipelines to AWS cloud deployment.",
       text3:
-        'I break down ambiguous problems with math and logic, validate them in code, and evaluate every technical trade-off through finance and business impact. I am now looking for full-time roles in operations research, data science, or applied AI.',
+        'I structure decisions with operations research, extract patterns through data analytics and AI, and evaluate outcomes with financial rigor.',
     },
 
     // --- Skills Cards ---
     skills: {
-      title: 'My Toolkit',
-      subtitle: 'From math models and cloud pipelines to financial statements',
+      title: 'Skills & Stack',
+      subtitle: 'Optimization solvers, analytics pipelines, AI frameworks, and finance',
       items: [
         {
           title: 'Programming & Optimization',
-          desc: 'Python, C++, C#, Gurobi, Qt Development, Linux Shell Script',
+          desc: 'Python, C++, C#, Gurobi, Qt Development, Linux Shell Scripts',
           icon: 'code',
         },
         {
-          title: 'Data Science & SQL',
-          desc: 'SQL, PostgreSQL, R, SPSS, TEJ, Oracle Crystal Ball',
+          title: 'Data Analytics & Databases',
+          desc: 'SQL, PostgreSQL, Microsoft Access, R, SPSS, TEJ, Oracle Crystal Ball',
           icon: 'chart-bar',
         },
         {
           title: 'Web & Systems',
-          desc: 'React, JavaScript, HTML, CSS, Jekyll, Bootstrap',
+          desc: 'React, JavaScript, HTML, CSS, jQuery, Bootstrap, Jekyll',
           icon: 'laptop-code',
         },
         {
-          title: 'Research & Algorithms',
-          desc: 'Deep Learning, Markov Decision Process (MDP), Revenue Management, Dynamic Pricing',
+          title: 'OR & AI Methodology',
+          desc: 'Statistical Deep Learning, Dynamic Programming, Simulation, Time Series Analytics',
           icon: 'brain',
         },
         {
           title: 'Accounting & Finance',
-          desc: 'Financial Accounting, Cost Accounting, Auditing, Valuation, Engineering Economy',
+          desc: 'Auditing, Taxation, Fixed Income, Derivatives, Cost & Financial Accounting',
           icon: 'briefcase',
         },
         {
           title: 'Languages',
-          desc: 'Mandarin (Native), English (TOEIC 880), Japanese (JLPT N3), German & Korean (Basic)',
+          desc: 'Mandarin (Native), English (TOEIC 880 / EMI TA), Japanese (JLPT N3), German & Korean (Basic)',
           icon: 'language',
         },
       ],
@@ -230,53 +230,53 @@ export const content = {
 
     // --- Project Experience ---
     projects: {
-      title: "What I've Built",
-      subtitle: 'From award-winning OR research to hackathons and national competitions',
+      title: 'Selected Projects',
+      subtitle: 'Where operations research, data analytics, and applied AI come together',
       items: [
         {
-          title: 'Smart Dynamic Pricing @ NTU',
-          desc: 'IC-MIOR 2025 Distinguished Paper Award. Formulated an MDP-based dynamic pricing model for perishable products under oligopolistic competition and heterogeneous price sensitivity.',
-          tags: ['Markov Decision Process', 'Deep Learning'],
+          title: 'Dynamic Pricing Strategy @ NTU',
+          desc: 'IC-MIOR 2025 Distinguished Paper Award. Built a dynamic pricing model with C#, dynamic programming, and deep learning simulating airline customer heterogeneity and reference-price effects.',
+          tags: ['C#', 'Dynamic Programming', 'Deep Learning'],
           image: '/images/project_dp.jpg',
           linkText: 'Read project note',
           url: 'https://hungtawang.github.io/2025/01/20/Dynamic_Pricing_Strategy_NTU',
         },
         {
-          title: 'Teaching AI to Read Table Tennis (AI CUP Bronze)',
-          desc: 'National Bronze Medal (3rd out of 633 teams, Ministry of Education). Transformed sensor waveforms into FFT spectrograms and trained a LightGBM + CNN hybrid ensemble.',
-          tags: ['Deep Learning', 'Signal Processing'],
+          title: 'AI CUP 2025 — Smart Racket Analytics (Bronze)',
+          desc: 'National Bronze Medalist (0.835080 private score; top 0.840163). Converted imbalanced tabular signals into spectrograms and combined LightGBM + CNN for binary and multiclass targets.',
+          tags: ['LightGBM + CNN', 'Deep Learning'],
           image: '/images/project_aicup.jpg',
           linkText: 'Read project note',
           url: 'https://hungtawang.github.io/2025/04/10/AI_CUP_2025_Spring',
         },
         {
-          title: 'Automated Care Agent on AWS Bedrock',
-          desc: 'Captured patient expressions on Linux using Advantech cameras, streamed via AWS Kinesis to S3, and built an automated Bedrock + Lambda agent workflow for care responses.',
-          tags: ['AWS Bedrock', 'AWS Kinesis', 'AWS Lambda', 'Linux Shell'],
+          title: 'Generative AI Care Agent @ Advantech Hackathon',
+          desc: 'Interfaced Advantech industrial cameras via Linux (Ubuntu), streamed facial expressions through AWS Kinesis & S3, and built an automated Bedrock + Lambda care response workflow.',
+          tags: ['AWS Bedrock', 'Kinesis & S3', 'Linux'],
           image: '/images/project_advantech.jpg',
           linkText: 'Read project note',
           url: 'https://hungtawang.github.io/2025/04/20/Generative_AI_Applications_Hackathon',
         },
         {
-          title: '7.5x Lift for Chunghwa Post iBox Placement',
-          desc: 'Best Creativity & Data Innovation Awards. Forecasted iBox demand with ARIMA on AWS and optimized locker placement via the Huff model and NLP, projecting a 7.5x revenue lift.',
-          tags: ['Amazon S3', 'QuickSight', 'SageMaker'],
+          title: 'Chunghwa Post iBox Optimization (Dual Awards)',
+          desc: 'Creativity Award & Galaxy Software Special Award. Deployed ARIMA forecasting and nonlinear programming on AWS to mitigate stockouts, estimating a 7.5x monthly shipment increase.',
+          tags: ['ARIMA + NLP', 'AWS', 'Optimization'],
           image: '/images/project_post.jpg',
           linkText: 'Read project note',
           url: 'https://hungtawang.github.io/2024/11/29/Chunghwa_Post_Co_Ltd_Big_Data_Competition',
         },
         {
-          title: 'Quant Stock Picker + LINE Bot @ NCKU',
-          desc: 'Ingested TEJ market data into PostgreSQL, applied PCA and Analytic Hierarchy Process (AHP) for stock direction prediction (59% accuracy), and served alerts via LINE Bot.',
-          tags: ['SQL', 'AHP', 'TEJ', 'LINE Bot'],
+          title: 'Portfolio Analytics & LINE Bot @ NCKU',
+          desc: 'Extracted TEJ market data into PostgreSQL and combined PCA, AHP, and statistical analysis to forecast real-world stock movement at 59% accuracy via LINE Bot.',
+          tags: ['PostgreSQL', 'PCA & AHP', 'LINE Bot'],
           image: '/images/project_tej.jpg',
           linkText: 'Read project note',
           url: 'https://hungtawang.github.io/2023/11/20/Investment_Portfolio_Recommendation_NCKU',
         },
         {
-          title: 'AKB48 Overseas Expansion (Case Champion)',
-          desc: '1st Place (NCKU College of Management). Designed overseas site selection, localization roadmap, cost budgeting, and break-even financial planning for AKB48 expansion.',
-          tags: ['Case Study', 'Financial Analysis', 'Cost Accounting'],
+          title: 'NCKU Case Competition — Gold Medalist',
+          desc: '1st Place (NCKU College of Management). Devised an overseas market entry strategy, localized marketing roadmap, and detailed cost budget for AKB48 expansion.',
+          tags: ['Market Strategy', 'Cost Budget', 'Case Study'],
           image: '/images/project_agent.jpg',
           linkText: 'Read project note',
           url: 'https://hungtawang.github.io/2021/10/02/NCKU_Business_Competition',
@@ -286,8 +286,8 @@ export const content = {
 
     // --- Contact Information ---
     contact: {
-      title: "Let's talk!",
-      subtitle: 'Recent NTU M.S. grad open to OR, Data Science, and Applied AI roles.',
+      title: 'Get in Touch',
+      subtitle: 'Always happy to connect on operations research, data analytics, and applied AI.',
       email: 'hungta.wang0118@gmail.com',
       phone: '+886 939 815 932',
     },
@@ -302,7 +302,7 @@ export const content = {
           position: 'Auditor Intern',
           duration: 'Jun. 2022 - Jul. 2022',
           location: 'Kaohsiung, Taiwan',
-          desc: 'Conducted on-site field audits for green energy and construction clients, executing journal entry testing, internal control walkthroughs, and tax sampling.',
+          desc: 'Conducted on-site audits for renewable energy and construction firms, executing invoice audits, journal entry testing, internal controls, tax sampling, and multi-period statement reviews.',
         },
       ],
     },

@@ -17,15 +17,16 @@ const About = () => {
           <p className="about-statement">
             {language === 'zh' ? (
               <>
-                我習慣用<strong className="pillar-1">數學與邏輯</strong>拆解問題，以
-                <strong className="pillar-2">程式</strong>落地驗證，再從
-                <strong className="pillar-3">財會與管理</strong>視角衡量每項決策的真實價值。
+                以<strong className="pillar-1">作業研究</strong>建立決策框架，透過
+                <strong className="pillar-2">資料分析與 AI</strong>提取洞察並落地實作，再由
+                <strong className="pillar-3">財會思維</strong>把關每項方案的實務效益。
               </>
             ) : (
               <>
-                I break down problems with <strong className="pillar-1">math and logic</strong>,
-                validate them in <strong className="pillar-2">code</strong>, and weigh every
-                trade-off through <strong className="pillar-3">finance and business impact</strong>.
+                I structure decisions with <strong className="pillar-1">operations research</strong>
+                , uncover patterns through{' '}
+                <strong className="pillar-2">data analytics and AI</strong>, and weigh impact with{' '}
+                <strong className="pillar-3">financial rigor</strong>.
               </>
             )}
           </p>
@@ -48,13 +49,13 @@ const About = () => {
                     {language === 'zh' ? '國立臺灣大學' : 'National Taiwan University'}
                     <small>
                       {language === 'zh'
-                        ? '工業工程學研究所 碩士'
-                        : 'M.S., Institute of Industrial Engineering'}
+                        ? '工業工程學研究所 碩士 · 獎學金 & STEM EMI 認證助教'
+                        : 'M.S., Institute of Industrial Engineering · Scholarship & EMI TA'}
                     </small>
                   </span>
                 </div>
                 <span className="rows__value">
-                  {language === 'zh' ? '碩士畢業' : 'M.S. Graduate'}
+                  {language === 'zh' ? '2024 – 2026' : 'Sep. 2024 – 2026'}
                 </span>
               </li>
               <li>
@@ -63,12 +64,14 @@ const About = () => {
                     {language === 'zh' ? '國立成功大學' : 'National Cheng Kung University'}
                     <small>
                       {language === 'zh'
-                        ? '會計學系、工業與資訊管理學系 雙學位'
-                        : 'Double B.S. in Accounting & IIM'}
+                        ? '會計學系 (B.B.A.)、工業與資訊管理學系 (B.M.S.) 雙學位'
+                        : 'B.B.A. Accountancy & B.M.S. IIM Double Degree'}
                     </small>
                   </span>
                 </div>
-                <span className="rows__value">{language === 'zh' ? '雙主修' : 'Double B.S.'}</span>
+                <span className="rows__value">
+                  {language === 'zh' ? '2019 – 2024' : 'Sep. 2019 – Jun. 2024'}
+                </span>
               </li>
               {exp.items.map((item, idx) => (
                 <li key={idx}>
