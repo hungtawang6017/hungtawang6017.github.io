@@ -104,12 +104,12 @@ const FlightTicketVisual = () => (
     <path d="M148 49 l-7 -4 2 4 -2 4 z" fill="var(--panel-accent, var(--accent))" />
     {/* Seat & flight meta */}
     <text x="68" y="96" fill="currentColor" fillOpacity="0.58" fontSize="11">
-      Seat Inventory · 18 left
+      Seat Inventory · Limited
     </text>
     <rect x="68" y="110" width="144" height="6" rx="3" fill="currentColor" fillOpacity="0.1" />
     <rect x="68" y="110" width="98" height="6" rx="3" fill="var(--panel-accent, var(--accent))" />
     <text x="68" y="136" fill="currentColor" fillOpacity="0.52" fontSize="10.5">
-      Departure Window: T-7d
+      Booking Horizon · Live
     </text>
     {/* Fare stub */}
     <text x="273" y="72" textAnchor="middle" fill="currentColor" fillOpacity="0.58" fontSize="10.5">
@@ -121,13 +121,13 @@ const FlightTicketVisual = () => (
       y="102"
       textAnchor="middle"
       fill="var(--panel-accent-ink, var(--accent-ink))"
-      fontSize="12"
+      fontSize="11"
       fontWeight="700"
     >
-      $9,200
+      Optimal
     </text>
     <text x="273" y="134" textAnchor="middle" fill="currentColor" fillOpacity="0.52" fontSize="10">
-      +9.5% Yield
+      Segment Pricing
     </text>
   </svg>
 );
@@ -194,7 +194,7 @@ const TableTennisVisual = () => (
     <circle cx="276" cy="112" r="16" fill="var(--panel-accent, var(--accent))" fillOpacity="0.16" />
     <circle cx="276" cy="112" r="9" fill="var(--card)" stroke="currentColor" strokeOpacity="0.2" />
     <text x="276" y="140" textAnchor="middle" fill="currentColor" fillOpacity="0.6" fontSize="10.5">
-      3D Swing Sensor
+      Racket Motion Sensor
     </text>
   </svg>
 );
@@ -324,7 +324,7 @@ const ParcelLockerVisual = () => (
       rx="2.5"
       fill="var(--panel-accent-ink, var(--accent-ink))"
     />
-    {/* Location pin & 7.5x metric */}
+    {/* Location pin & spot marker */}
     <path
       d="M268 46 C250 46, 236 60, 236 78 C236 102, 268 128, 268 128 C268 128, 300 102, 300 78 C300 60, 286 46, 268 46 Z"
       fill="var(--panel-accent, var(--accent))"
@@ -336,10 +336,10 @@ const ParcelLockerVisual = () => (
       y="81"
       textAnchor="middle"
       fill="var(--panel-accent-ink, var(--accent-ink))"
-      fontSize="12"
+      fontSize="11"
       fontWeight="700"
     >
-      7.5x
+      iBox
     </text>
     <text
       x="268"
@@ -390,7 +390,7 @@ const PortfolioPickVisual = () => (
       fontSize="10"
       fontWeight="700"
     >
-      59% Acc
+      Top Picks
     </text>
     {/* Row 1: Top picked stock */}
     <rect
@@ -421,14 +421,7 @@ const PortfolioPickVisual = () => (
     <text x="98" y="84" fill="currentColor" fontSize="10.5" fontWeight="600">
       2330 · Selected
     </text>
-    <rect
-      x="208"
-      y="77"
-      width="56"
-      height="6"
-      rx="3"
-      fill="var(--panel-accent, var(--accent))"
-    />
+    <rect x="208" y="77" width="56" height="6" rx="3" fill="var(--panel-accent, var(--accent))" />
     <text
       x="278"
       y="84"
