@@ -117,17 +117,6 @@ const Hero = () => {
               alt={language === 'zh' ? '王泓達個人照片' : 'Portrait of Hung-Ta Wang'}
               fetchPriority="high"
             />
-            <div className="ly-float">
-              <div className="ly-float__row">
-                <span className="ly-live">2025 ORSTW</span>
-                <span>{language === 'zh' ? '學術研究' : 'NTU IIE'}</span>
-              </div>
-              <div className="ly-float__title">
-                {language === 'zh'
-                  ? '傑出論文獎 · 動態訂價策略研究'
-                  : 'Distinguished Paper Award · Dynamic Pricing'}
-              </div>
-            </div>
           </div>
         </div>
       </div>
