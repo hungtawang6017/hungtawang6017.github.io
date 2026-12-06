@@ -20,13 +20,18 @@ const Footer = () => {
                   {c.title} <span className="muted">{c.subtitle}</span>
                 </h2>
               </div>
-              <a className="btn btn--primary" href={`mailto:${c.email}`}>
-                {language === 'zh' ? '寄信與我聯繫' : 'Send an email'}
-                <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                  <path className="m-arrow__stem" d="M1 6h8" />
-                  <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-                </svg>
-              </a>
+              <div className="btn-row">
+                <a className="btn btn--primary" href={`mailto:${c.email}`}>
+                  {language === 'zh' ? '寄信與我聯繫' : 'Send an email'}
+                  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                    <path className="m-arrow__stem" d="M1 6h8" />
+                    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+                  </svg>
+                </a>
+                <a className="btn btn--secondary" href={`tel:${c.phone.replace(/\s+/g, '')}`}>
+                  {language === 'zh' ? '撥打電話' : 'Call me'}
+                </a>
+              </div>
             </div>
 
             <div className="span-6 start-7">
@@ -36,6 +41,14 @@ const Footer = () => {
                   <span className="rows__value">
                     <a className="link" href={`mailto:${c.email}`}>
                       {c.email}
+                    </a>
+                  </span>
+                </li>
+                <li>
+                  <span className="rows__name">{language === 'zh' ? '聯絡電話' : 'Phone'}</span>
+                  <span className="rows__value">
+                    <a className="link" href={`tel:${c.phone.replace(/\s+/g, '')}`}>
+                      {c.phone}
                     </a>
                   </span>
                 </li>

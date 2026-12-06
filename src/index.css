@@ -605,9 +605,23 @@ main > section#works > .wrap {
   overflow-wrap: anywhere;
 }
 
+.closing__cta .btn-row {
+  margin-top: var(--s-5);
+}
+
 .closing__cta .btn {
   align-self: flex-start;
-  margin-top: var(--s-5);
+}
+
+footer.closing {
+  height: auto;
+  min-height: 0;
+}
+
+footer.closing > .wrap {
+  height: auto;
+  grid-template-rows: auto auto;
+  row-gap: var(--s-8);
 }
 
 @media (max-width: 639px) {
