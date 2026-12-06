@@ -1,12 +1,22 @@
 {
-  "name": "temp_react_app",
+  "name": "hungtawang6017.github.io",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Personal portfolio website built with React, React Router, and Vite.",
   "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hungtawang6017/hungtawang6017.github.io.git"
+  },
   "scripts": {
     "dev": "vite",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
     "build": "vite build",
-    "lint": "eslint .",
+    "check": "npm run format:check && npm run lint && npm test && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,14 +26,16 @@
     "react-router-dom": "^7.11.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
+    "@eslint/js": "^10.0.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
-    "eslint": "^9.39.1",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "globals": "^16.5.0",
-    "vite": "^7.2.4"
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.4.0",
+    "prettier": "^3.8.1",
+    "vitest": "^3.2.4"
   }
 }
