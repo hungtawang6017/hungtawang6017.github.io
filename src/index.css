@@ -17,6 +17,8 @@
   --gut: 80px;
   --container: 1280px;
   --gutter: 24px;
+  --padt: 140px;
+  --padb: 92px;
 
   /* Comfortable, legible editorial-technical type scale */
   --t-h2: clamp(28px, 1.3vw + 22px, 40px);
@@ -35,6 +37,8 @@
   :root {
     --gut: 24px;
     --gutter: 12px;
+    --padt: 112px;
+    --padb: 64px;
   }
 }
 
@@ -42,6 +46,8 @@
   :root {
     --gut: 48px;
     --gutter: 24px;
+    --padt: 132px;
+    --padb: 84px;
   }
 }
 
@@ -50,6 +56,8 @@
     --gut: 80px;
     --container: 1280px;
     --gutter: 24px;
+    --padt: 140px;
+    --padb: 92px;
     --t-lead: clamp(19px, 0.35vw + 16px, 22px);
     --t-card: clamp(19px, 0.2vw + 17.5px, 21px);
     --t-h3: 26px;
