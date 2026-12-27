@@ -547,7 +547,142 @@ export const ProjectPanelVisual = ({ index, title }) => {
   );
 };
 
-// Works 0: Chrome T-Rex jumping over cactus with AI autopilot arc
+// Works 0: NEON BREACH cyberpunk 3-tier rooftop, katana crescent slash & Sandevistan HUD
+const NeonBreachVisual = () => (
+  <svg viewBox="0 0 360 190" aria-hidden="true">
+    {/* Background skyline silhouettes */}
+    <g fill="currentColor" fillOpacity="0.08">
+      <rect x="34" y="54" width="40" height="106" rx="4" />
+      <rect x="82" y="38" width="52" height="122" rx="4" />
+      <rect x="148" y="46" width="44" height="114" rx="4" />
+      <rect x="206" y="34" width="48" height="126" rx="4" />
+      <rect x="266" y="48" width="56" height="112" rx="4" />
+    </g>
+    {/* Top-left HUD card (VIT / RAM) */}
+    <rect
+      x="38"
+      y="24"
+      width="110"
+      height="42"
+      rx="8"
+      fill="var(--card)"
+      stroke="currentColor"
+      strokeOpacity="0.14"
+    />
+    <text x="48" y="40" fill="currentColor" fillOpacity="0.7" fontSize="9" fontWeight="700">
+      VIT
+    </text>
+    <rect x="70" y="33" width="66" height="6" rx="3" fill="var(--panel-accent, var(--accent))" />
+    <text x="48" y="56" fill="currentColor" fillOpacity="0.7" fontSize="9" fontWeight="700">
+      RAM
+    </text>
+    <rect
+      x="70"
+      y="49"
+      width="48"
+      height="6"
+      rx="3"
+      fill="var(--panel-accent, var(--accent))"
+      fillOpacity="0.65"
+    />
+    {/* Top-right Breach Time pill */}
+    <rect
+      x="208"
+      y="24"
+      width="114"
+      height="24"
+      rx="12"
+      fill="var(--card)"
+      stroke="currentColor"
+      strokeOpacity="0.14"
+    />
+    <circle cx="222" cy="36" r="3.5" fill="var(--panel-accent, var(--accent))" />
+    <text x="231" y="40" fill="currentColor" fontSize="9.5" fontWeight="600">
+      BREACH 0.20x
+    </text>
+    {/* 3-tier Z-shaped rooftops */}
+    <g fill="var(--card)" stroke="currentColor" strokeOpacity="0.16">
+      <rect x="36" y="128" width="96" height="34" rx="5" />
+      <rect x="138" y="106" width="92" height="56" rx="5" />
+      <rect x="236" y="84" width="88" height="78" rx="5" />
+    </g>
+    {/* Rooftop neon rim highlights */}
+    <line
+      x1="40"
+      y1="128"
+      x2="128"
+      y2="128"
+      stroke="var(--panel-accent, var(--accent))"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
+    <line
+      x1="142"
+      y1="106"
+      x2="226"
+      y2="106"
+      stroke="var(--panel-accent, var(--accent))"
+      strokeWidth="2.5"
+      strokeOpacity="0.7"
+      strokeLinecap="round"
+    />
+    <line
+      x1="240"
+      y1="84"
+      x2="320"
+      y2="84"
+      stroke="var(--panel-accent, var(--accent))"
+      strokeWidth="2.5"
+      strokeOpacity="0.5"
+      strokeLinecap="round"
+    />
+    {/* Player silhouette & Sandevistan afterimage */}
+    <g fill="var(--panel-accent, var(--accent))" fillOpacity="0.28" transform="translate(64, 96)">
+      <circle cx="6" cy="5" r="4" />
+      <rect x="2" y="10" width="8" height="14" rx="2.5" />
+      <rect x="1" y="24" width="4" height="8" rx="1.5" />
+      <rect x="7" y="24" width="4" height="8" rx="1.5" />
+    </g>
+    <g fill="var(--panel-accent, var(--accent))" transform="translate(80, 96)">
+      <circle cx="6" cy="5" r="4" />
+      <rect x="2" y="10" width="8" height="14" rx="2.5" />
+      <rect x="1" y="24" width="4" height="8" rx="1.5" />
+      <rect x="7" y="24" width="4" height="8" rx="1.5" />
+    </g>
+    {/* Katana crescent slash ribbon */}
+    <path
+      d="M90 88 C114 92, 120 118, 96 130 C110 116, 108 98, 90 88 Z"
+      fill="var(--panel-accent, var(--accent))"
+    />
+    {/* Parried bullet tracer */}
+    <line
+      x1="120"
+      y1="106"
+      x2="174"
+      y2="86"
+      stroke="var(--panel-accent, var(--accent))"
+      strokeWidth="2"
+      strokeDasharray="4 3"
+      strokeLinecap="round"
+    />
+    {/* Corporate trooper silhouette on tier 2 */}
+    <g fill="currentColor" fillOpacity="0.72" transform="translate(182, 74)">
+      <circle cx="6" cy="5" r="4" />
+      <rect x="2" y="10" width="8" height="14" rx="2.5" />
+      <rect x="1" y="24" width="4" height="8" rx="1.5" />
+      <rect x="7" y="24" width="4" height="8" rx="1.5" />
+    </g>
+    {/* Aerial gunship silhouette above tier 3 */}
+    <g fill="currentColor" fillOpacity="0.65" transform="translate(262, 54)">
+      <rect x="4" y="6" width="32" height="10" rx="5" />
+      <rect x="12" y="2" width="14" height="5" rx="2.5" />
+      <line x1="0" y1="8" x2="10" y2="8" stroke="currentColor" strokeWidth="2" />
+      <line x1="30" y1="8" x2="40" y2="8" stroke="currentColor" strokeWidth="2" />
+    </g>
+  </svg>
+);
+
+// Works 1: Chrome T-Rex jumping over cactus with AI autopilot arc
 const DinoRunnerVisual = () => (
   <svg viewBox="0 0 360 190" aria-hidden="true">
     {/* Desert horizon line */}
@@ -817,10 +952,11 @@ const TravelAtlasVisual = () => (
 
 export const WorkPanelVisual = ({ index, title }) => {
   const visuals = [
-    <DinoRunnerVisual key="0" />,
-    <HamsterGestureVisual key="1" />,
-    <WasmCalcVisual key="2" />,
-    <TravelAtlasVisual key="3" />,
+    <NeonBreachVisual key="0" />,
+    <DinoRunnerVisual key="1" />,
+    <HamsterGestureVisual key="2" />,
+    <WasmCalcVisual key="3" />,
+    <TravelAtlasVisual key="4" />,
   ];
 
   return (

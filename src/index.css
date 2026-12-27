@@ -493,8 +493,8 @@ html[data-theme='dark'] .skills-stage {
 }
 
 .project-card__foot {
-  margin-top: 10px;
-  padding-top: 0;
+  margin-top: auto;
+  padding-top: 14px;
 }
 
 .project-card__tags {
@@ -548,6 +548,12 @@ main > section#works > .wrap {
 @media (min-width: 640px) and (max-width: 1023px) {
   .work-card {
     grid-column: auto / span 6;
+  }
+  .work-card:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+  .work-card:nth-child(odd):last-child > .panel--top {
+    aspect-ratio: 21 / 9;
   }
 }
 

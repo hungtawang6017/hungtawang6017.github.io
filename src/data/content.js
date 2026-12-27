@@ -130,11 +130,18 @@ export const content = {
       ],
     },
 
-    // --- 我的作品（線上互動應用） ---
+    // --- 我的作品（線上互動應用與桌面遊戲） ---
     works: {
       title: '我的作品',
-      subtitle: '可直接在瀏覽器互動體驗的網頁應用與模型展示',
+      subtitle: '可互動體驗的網頁應用、AI 模型展示與獨立桌面遊戲',
       items: [
+        {
+          title: 'NEON BREACH — Cyberpunk 2D 動作遊戲',
+          desc: '以 C# (.NET 10) 與 Raylib-cs 打造的 60 Hz 解耦模擬桌面動作遊戲，整合自訂 GLSL 330 Shader、即時記憶體 PCM 合成音效與 Windows 單檔發佈。',
+          tags: ['C# .NET 10', 'Raylib-cs', 'GLSL 330'],
+          linkText: '查看專案與下載',
+          url: 'https://github.com/HungTaWang/neon-breach',
+        },
         {
           title: 'T-Rex Runner AI — 小恐龍自動通關',
           desc: '將 PyTorch 訓練的 Dueling DDQN 強化學習模型匯出為 ONNX，透過 ONNX Runtime Web 在瀏覽器即時讀取障礙物狀態並自動跳躍閃避。',
@@ -322,11 +329,18 @@ export const content = {
       ],
     },
 
-    // --- Selected Works (Live Web Apps) ---
+    // --- Selected Works (Live Web Apps & Desktop Game) ---
     works: {
       title: 'Selected Works',
-      subtitle: 'Live web apps and browser-based AI demos you can try directly',
+      subtitle: 'Interactive web apps, browser AI demos, and standalone desktop games',
       items: [
+        {
+          title: 'NEON BREACH — Cyberpunk 2D Action Game',
+          desc: 'Standalone C# (.NET 10) & Raylib-cs desktop game with decoupled 60 Hz simulation, custom GLSL 330 shaders, procedural PCM audio, and single-file distribution.',
+          tags: ['C# .NET 10', 'Raylib-cs', 'GLSL 330'],
+          linkText: 'View repo & download',
+          url: 'https://github.com/HungTaWang/neon-breach',
+        },
         {
           title: 'T-Rex Runner AI (Dueling DDQN × ONNX)',
           desc: 'Exports a PyTorch Dueling DDQN reinforcement learning agent to ONNX, reading live obstacle states in the browser via ONNX Runtime Web.',

@@ -3,10 +3,10 @@ import { useLanguage } from '../context/LanguageContext';
 import { content } from '../data/content';
 import { WorkPanelVisual } from './ProjectVisuals';
 
-const WorkCard = ({ work, index }) => (
+const WorkCard = ({ work, index, spanClass }) => (
   <a
     href={work.url}
-    className={`card card--row project-card work-card proj-theme-${index % 6} span-6`}
+    className={`card card--row project-card work-card proj-theme-${index % 6} ${spanClass}`}
     target="_blank"
     rel="noopener noreferrer"
   >
@@ -46,7 +46,12 @@ const Works = () => {
         </div>
         <div className="grid grid--top works-grid">
           {t.items.map((work, index) => (
-            <WorkCard key={index} work={work} index={index} />
+            <WorkCard
+              key={index}
+              work={work}
+              index={index}
+              spanClass={t.items.length === 5 && index >= 2 ? 'span-4' : 'span-6'}
+            />
           ))}
         </div>
       </div>
